@@ -38,10 +38,11 @@ Because the same original crime variables are used to derive and explain the clu
 
 ### 1.4 Adapting the Framework to Our Project
 
-Our implementation will use PCA, K-means, Random Forest, and SHAP. We retain the four-step structure while choosing a simpler set of methods for the project. PCA and SPCA are different methods, as are Random Forest and XGBoost; we are adapting the workflow rather than reproducing the papers' exact implementation.
+Our project follows the four-step explainable cluster analysis framework: data preprocessing, dimensionality reduction, clustering, and classification for interpretation. We use PCA, K-means, Random Forest, and SHAP to adapt the framework rather than reproduce the exact methods used in the papers.
 
-Property characteristics will serve as external context because they are not used to construct the crime clusters. They may help us describe differences between the resulting groups, but they will not enter the main classifier.
+Unlike our initial crime-only approach, the revised project incorporates both crime composition and land-use characteristics as numerical features. PCA is applied to standardized crime-type proportions and land-use area proportions to identify major dimensions of variation.
 
+In later project stages, K-means clustering will be used to identify neighborhood profiles, while Random Forest and SHAP will help explain which crime and land-use characteristics distinguish the resulting groups. Particular attention will be given to commercial-oriented census tracts.
 ## 2. Research Questions and Study Design
 
 ### 2.1 Main Research Question
