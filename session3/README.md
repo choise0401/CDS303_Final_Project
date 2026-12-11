@@ -1,273 +1,168 @@
-# Final Project 3 — Progress Report
+# CDS 303 Final Project 3
 
-**Status:** Work in Progress  
-**Last Updated:** December 1, 2026  
-**Branch:** Clustering
+**Team:** Seungeun Choi and Junhwa Hong
 
-## 1. Project Overview
+**Audience:** Metropolitan Police Department (MPD) Crime Analysts
 
-This project investigates how crime composition and land-use characteristics vary across Washington, D.C. census tracts, with particular attention to commercial-oriented areas.
+**Analysis:** [Executed notebook](session3.ipynb)
 
-The objective is to identify meaningful neighborhood profiles that can provide useful insights for MPD Crime Analysts.
+How do crime composition and land use vary across Washington, D.C. census tracts, particularly in commercial-oriented areas, and what neighborhood profiles can be identified? The analysis covers 206 tracts and uses 2025 reported crime data and mapped land use. Each profile reports averages of tract-level shares, with equal weight per tract. Crime percentages describe the composition of reported incidents. Land percentages refer to mapped land area.
 
-This document summarizes the analysis completed so far, the reasoning behind the selected clustering model, and the remaining tasks for Final Project 3.
+## Key Methods
 
-## 2. Data Preparation and PCA
+Project 2 aggregated reported offense counts and land-use areas by census tract and joined the resulting shares on GEOID. We standardized the eight crime shares and nine land-use shares used in Project 2. PCA scores come from an explicit `pca.transform()`. The first ten PCs retained 82.22% of standardized variance. We compared K-means and Ward clustering on original standardized shares and on the retained scores for K = 2–13. The team retained Ward linkage with Euclidean distance at K = 9 based on its silhouette of 0.1785 and the interpretability of the original-variable profiles. Individual tract characteristics, data quality, and centroid distances informed the decision to retain the three smallest groups as descriptive cases.
 
-The integrated dataset from Final Project 2 was reused for this analysis.
+The Random Forest used 100 trees and seed 42, with a stratified 70:30 split and five stratified cross-validation folds within the training partition. It used the 17 original percentages without further scaling and was evaluated against a training majority-class baseline. TreeSHAP explained the six class probabilities for all 61 test tracts using 100 training tracts as background. Supplementary analyses filtered fixed Ward profiles, compared a separate PCA-based K-means K = 3 model with 20 initializations, and applied three definitions based only on land use.
 
-- Observations: 206 census tracts
-- Selected crime variables: 8
-- Selected land-use variables: 9
-- Total input features: 17
-- Standardization: StandardScaler
+![Silhouette scores by cluster count for K-means and Ward on standardized shares and retained PCA scores](figures/silhouette-comparison.png)
 
-PCA was reproduced using the same selected variables as in Final Project 2.
+The silhouette comparison identified Ward on the retained PCs at K = 9 as the leading candidate. The absolute score indicates limited separation.
 
-The first ten principal components were retained based on the previously established 80% cumulative explained variance threshold.
+## Ward profiles
 
-| Item | Result |
-|---|---:|
-| Original features | 17 |
-| Retained principal components | 10 |
-| Cumulative explained variance | 82.22% |
-
-The retained PCA scores were used as one of the candidate inputs for clustering.
-
-## 3. Clustering Experiments
-
-Four clustering configurations were examined.
-
-| Experiment | Algorithm | Input |
-|---|---|---|
-| A | K-means | Standardized original variables |
-| B | K-means | Retained PCA scores |
-| C | Hierarchical clustering (Ward) | Standardized original variables |
-| D | Hierarchical clustering (Ward) | Retained PCA scores |
-
-Each configuration was evaluated using K values ranging from 2 to 13.
-
-The evaluation included:
-
-- Silhouette scores
-- Elbow method for K-means
-- Dendrograms for hierarchical clustering
-- Cluster size distributions
-- Preliminary cluster profiles using original variables
-
-### 3.1 Silhouette Score Results
-
-| Model | Best K | Highest Silhouette Score |
-|---|---:|---:|
-| K-means — Original | 8 | 0.1376 |
-| K-means — PCA | 10 | Approximately 0.177 |
-| Hierarchical — Original | 11 | 0.1129 |
-| Hierarchical — PCA | 9 | Approximately 0.179 |
-
-PCA-based configurations generally achieved higher silhouette scores in their respective feature spaces.
-
-However, silhouette scores calculated in different feature spaces should be compared with caution.
-
-### 3.2 Elbow Method Results
-
-| Input | Suggested K |
-|---|---:|
-| Standardized original variables | 4 |
-| Retained PCA scores | 8 |
-
-The elbow method and silhouette scores suggested different numbers of clusters. Therefore, neither metric was used as the sole criterion for final model selection.
-
-## 4. Final Model Selection
-
-Several configurations with relatively high silhouette scores produced extremely small clusters, including singleton clusters.
-
-These configurations may identify unusual census tracts, but they present challenges for meaningful interpretation and subsequent classification.
-
-Additional configurations with fewer clusters were therefore examined.
-
-| PCA-based K-means | Silhouette Score | Minimum Cluster Size |
-|---|---:|---:|
-| K = 2 | Approximately 0.171 | 67 |
-| K = 3 | 0.1635 | 40 |
-| K = 5 | 0.1521 | 15 |
-| K = 6 | 0.1502 | 12 |
-
-Preliminary cluster profiles were also examined using the original crime and land-use variables.
-
-### Selected Configuration
-
-- Algorithm: K-means
-- Input: PC1–PC10
-- Number of clusters: 5
-- Random state: 2025
-- Silhouette score: 0.1521
-- Minimum cluster size: 15
-
-The five-cluster configuration was selected because it provides a reasonable balance between cluster separation, cluster size, interpretability, and relevance to the research objective.
-
-Although K = 3 achieved a higher silhouette score, K = 5 revealed more detailed residential crime profiles and an additional neighborhood profile characterized by a relatively high share of other land use.
-
-K = 6 provided further detail but produced a smaller minimum cluster size and a slightly lower silhouette score.
-
-The selected configuration should not be interpreted as a statistically unique optimal solution.
-
-## 5. Preliminary Cluster Profiles
-
-| Cluster | Census Tracts | Proportion | Preliminary Profile |
+| Cluster | Tracts | Share of tracts | Profile |
 |---|---:|---:|---|
-| 1 | 23 | 11.17% | Residential and theft from auto |
-| 2 | 53 | 25.73% | Commercial-oriented and other theft |
-| 3 | 85 | 41.26% | Residential and mixed theft composition |
-| 4 | 15 | 7.28% | Other land use and theft |
-| 5 | 30 | 14.56% | Vacant land and violent crime composition |
-| Total | 206 | 100% | |
+| 1 | 91 | 44.17% | Residential and Mixed Theft |
+| 2 | 44 | 21.36% | Commercial-Oriented and Other Theft |
+| 3 | 27 | 13.11% | Vacant Land and Violent Crime Composition |
+| 4 | 15 | 7.28% | Institutional Land and Other Theft |
+| 5 | 15 | 7.28% | Elevated Industrial and Vacant Land with Vehicle Theft |
+| 6 | 1 | 0.49% | Religious Land and Motor Vehicle Theft |
+| 7 | 10 | 4.85% | Other Land Use and Theft |
+| 8 | 1 | 0.49% | Mixed and Vacant Land with Theft |
+| 9 | 2 | 0.97% | Recreational Land and Theft |
 
-### Key Preliminary Findings
+![Number of census tracts in each Ward cluster](figures/ward-cluster-distribution.png)
 
-**Cluster 1**
+![Ward cluster membership projected onto the first two principal components](figures/ward-pca-scatter.png)
 
-- Residential land share: 61.82%
-- Theft from auto share: 47.66%
+The largest profile contains 91 tracts. Three profiles contain one or two tracts. The scatterplot shows the first two PCs, while the fitted groups use ten.
 
-**Cluster 2**
+![Heatmap of mean crime composition by Ward cluster](figures/ward-crime-profiles.png)
 
-- Commercial land share: 21.53%
-- Other theft share: 67.50%
+![Heatmap of mean land-use composition by Ward cluster](figures/ward-land-use-profiles.png)
 
-This profile is particularly relevant to the research question and is consistent with the commercial land and other theft pattern identified in the previous PCA analysis.
+Cluster 2 averaged **25.95% commercial land** and **63.38% other theft**. Cluster 1 averaged **70.33% residential land** and **37.92% other theft**. Cluster 4 averaged **42.86% institutional land** and **56.62% other theft**, so a high other-theft share also appeared outside the commercial-oriented profile. Cluster 3 combined more vacant land with higher shares of several violent offense categories. The religious, mixed and vacant, and recreational profiles in Clusters 6, 8, and 9 are descriptive cases. Their nearest-centroid distances exceeded the distances among the larger clusters, and the crime-count and mapped-coverage diagnostics qualify their interpretation.
 
-**Cluster 3**
+Cluster 5 had the highest mean industrial land share (**8.13%**) and more vacant land than the residential, commercial-oriented, or institutional profiles. Cluster 7 had the highest mean share of the Other land-use category (**55.07%**) and the highest theft-from-auto share (**31.24%**) among groups with at least five tracts.
 
-- Residential land share: 65.56%
-- Other theft share: 39.21%
-- Motor vehicle theft share: 22.51%
+## Reproducing Ward labels
 
-**Cluster 4**
+The supervised dataset contains **202 tracts** from Clusters **1, 2, 3, 4, 5, and 7**. The two singleton clusters cannot occur in both partitions, and the two-tract cluster cannot support a meaningful holdout and five-fold evaluation. **The classification exclusions are a proposed team decision pending final approval.** All four tracts remain in the nine-cluster description.
 
-- Other land-use share: 47.98%
-- Theft from auto share: 32.04%
+| Test metric | Random Forest | Majority baseline |
+|---|---:|---:|
+| Correct labels | 52/61 | 27/61 |
+| Accuracy | 85.25% | 44.26% |
+| Balanced accuracy | 74.55% | 16.67% |
+| Macro precision | 0.942 | 0.074 |
+| Macro recall | 0.746 | 0.167 |
+| Macro F1 | 0.786 | 0.102 |
 
-**Cluster 5**
+The 141 training and 61 test tracts included all six labels. Mean training cross-validation balanced accuracy was **0.712** (SD **0.158**), versus **0.167** for the baseline. Cluster 2 had **85.7% precision** and **92.3% recall**. Cluster 5 recall was **20%** (one of five tracts), illustrating how overall agreement can mask weak performance on one group.
 
-- Vacant land share: 33.57%
-- Assault with a dangerous weapon share: 11.98%
-- Motor vehicle theft share: 25.29%
-- Homicide share: 2.41%
+![Confusion matrix of Random Forest predictions against held-out Ward labels](figures/confusion-matrix.png)
 
-These profiles and descriptive names are preliminary and will be further examined during the formal cluster characterization stage.
+The matrix shows that three of the four missed Cluster 5 tracts were classified as Cluster 1 and one as Cluster 2.
 
-## 6. Important Methodological Requirements
+## SHAP explanations
 
-The following requirements must be maintained when continuing the analysis.
+The leading global SHAP features were **residential land, other theft, and commercial land**. Other theft and commercial land led for Cluster 2. Higher other-theft shares and some of the highest commercial shares raised Cluster 2 probabilities; higher residential shares tended to favor Cluster 1. Assault with a dangerous weapon and homicide helped distinguish Cluster 3, and institutional land was most important for Cluster 4. Section 5 includes six beeswarms and verifies the SHAP output against the probability columns in `rf.classes_`.
 
-### Clustering
+![Global SHAP feature importance across test tracts and fitted Ward classes](figures/shap-global-importance.png)
 
-The selected clustering model uses the first ten principal components.
+### Class-specific beeswarms
 
-### Cluster Characterization
+Each dot represents a test tract. Color shows its feature value and horizontal position shows how that feature moved the model's probability for the class. Read each plot on its own horizontal scale. The plots explain model predictions and do not establish causal effects.
 
-Cluster profiles must be interpreted using the original crime and land-use variables rather than PCA scores.
+![SHAP beeswarm for Cluster 1, Residential and Mixed Theft](figures/shap-beeswarm-cluster-1.png)
 
-### Random Forest Classification
+Higher residential shares generally pushed predictions toward Cluster 1. Higher other-theft shares generally pushed them away.
 
-As emphasized by the instructor, Random Forest must use the original variables as input features, not the principal components.
+![SHAP beeswarm for Cluster 2, Commercial-Oriented and Other Theft](figures/shap-beeswarm-cluster-2.png)
 
-- Input features: Original 17 crime and land-use variables
-- Target variable: Final cluster labels
-- Number of target classes: 5
+Other theft had the strongest contribution overall. The highest commercial shares had large positive contributions for some tracts, even though the median commercial-land contribution among tracts above the test-set median commercial share was still negative.
 
-Principal components, census tract identifiers, and cluster labels must not be included as input features.
+![SHAP beeswarm for Cluster 3, Vacant Land and Violent Crime Composition](figures/shap-beeswarm-cluster-3.png)
 
-### SHAP Analysis
+Higher assault with a dangerous weapon and homicide shares supported Cluster 3 predictions, consistent with its offense profile.
 
-SHAP will be applied to the Random Forest classifier to examine how the original crime and land-use variables contribute to cluster classification.
+![SHAP beeswarm for Cluster 4, Institutional Land and Other Theft](figures/shap-beeswarm-cluster-4.png)
 
-## 7. Important Notebook Variables
+The largest institutional land shares made the strongest positive contributions for Cluster 4. High other-theft shares also supported some Cluster 4 predictions, consistent with the descriptive profile.
 
-| Variable | Description |
+![SHAP beeswarm for Cluster 5, Elevated Industrial and Vacant Land with Vehicle Theft](figures/shap-beeswarm-cluster-5.png)
+
+Higher industrial and vacant land shares supported some Cluster 5 predictions. The low held-out recall limits how consistently those signals can be interpreted.
+
+![SHAP beeswarm for Cluster 7, Other Land Use and Theft](figures/shap-beeswarm-cluster-7.png)
+
+Lower residential shares generally supported Cluster 7. High shares of Other land use also contributed strongly for some tracts.
+
+## Sensitivity and interpretation
+
+| Commercial definition or sample | Tracts selected | Other-theft gap vs. remaining tracts |
+|---|---:|---:|
+| Ward profile, full sample | 44 | +24.56 pp |
+| Fixed Ward profile with at least 20 crimes and 50% mapped coverage | 26 | +25.11 pp |
+| Supplementary K-means on ten PCs | 60 | +30.43 pp |
+| Upper quarter by commercial land share | 52 | +16.77 pp |
+| Upper tenth by commercial land share | 21 | +23.00 pp |
+| Most commercial land-use-only cluster | 61 | +0.76 pp |
+
+In the filtered Ward comparison, 151 tracts remained. Cluster 2 averaged 62.78% other theft, compared with 37.66% for the rest. The larger gaps for clusters built from both crime and land-use shares partly reflect use of other theft as a clustering input. The data support a descriptive commercial and other-theft pattern whose magnitude depends on the definition of commercial-oriented areas.
+
+MPD analysts can use these profiles to identify comparable tracts and examine their crime mix, including institutional tracts with a large other-theft share. Check incident totals and relevant exposure measures before drawing conclusions about crime burden.
+
+## Limitations
+
+- The silhouette indicates limited separation. Uneven cluster sizes, four exclusions from the supervised analysis, and small test supports constrain generalization.
+- Low crime counts can make shares unstable. Land-use shares reflect partial mapped coverage and unresolved overlap. The crime and land-use source vintages may differ.
+- Changing the commercial-area definition changes the size of the observed gap. Using crime shares to form the profiles can amplify the differences being described.
+- Ward clustering used all tracts before the classification split. Validation measures agreement with generated labels for the six included classes. The data and SHAP attributions do not establish causal effects or forecast crime. Further work could establish profiles independently of outcomes and compare them across years or geographically held-out tracts.
+
+## Reproduce the analysis
+
+Run [session3.ipynb](session3.ipynb) from a fresh Python kernel with the working directory set to `session3/`. It reads [the integrated Session 2 CSV](../session2/tract_combined_unscaled.csv). The preprocessing and original data provenance are documented in the [Project 2 report](../README.md).
+
+The verified kernel used Python 3.12.7 and the following direct analysis dependencies:
+
+```sh
+python -m pip install numpy==1.26.4 pandas==2.2.2 scipy==1.13.1 scikit-learn==1.5.1 matplotlib==3.9.2 seaborn==0.13.2 yellowbrick==1.5 shap==0.49.1
+```
+
+The former `%pip install yellowbrick` cell was converted to a setup note to make notebook execution independent of package downloads. The comment-only Section 2.4 heading cell was restored to Markdown. The existing modeling, plotting, and profiling code and seeds were preserved. The notebook checks the 206 tract rows and original Ward counts, the six-class input and split, and the SHAP class mapping.
+
+## Sources
+
+- DC Metropolitan Police Department / DCGIS. [Crime Incidents in 2025](https://opendata.dc.gov/datasets/DCGIS::crime-incidents-in-2025).
+- DC Office of the Chief Technology Officer, Office of Planning, and Office of Tax and Revenue. [Existing Land Use](https://opendata.dc.gov/datasets/DCGIS::existing-land-use).
+- U.S. Census Bureau. [2025 TIGER/Line census tract files](https://www2.census.gov/geo/tiger/TIGER2025/TRACT/), DC file `tl_2025_11_tract.zip`.
+- CDS 303, Sohyun Park. `CDS303_Demo_06 (2).ipynb`, cells 7, 10, and 22–24 for standardization, PCA, and score projection. `week11_1_dimensionality_reduction.pdf`, pp. 31–34 for component retention and projection.
+- CDS 303, Sohyun Park. `CDS303_Demo_07 (2).ipynb`, cells 8, 12, 24, 26, 28, and 33 for Ward, dendrograms, K-means, silhouette, elbow, and profile summaries. `week13_1_cluster_analysis (1).pdf`, p. 40 for Ward linkage. `week13_2_cluster_analysis (2) (1).pdf`, pp. 23–24 for silhouette interpretation.
+- CDS 303, Sohyun Park. `week5_1_Lab3.pdf`, pp. 5–6 for Random Forest parameters and cross-validation. `week3_1_overfitting (1).pdf`, pp. 17–18 for holdout and cross-validation. `week3_2_imbalanced_classes (1).pdf`, pp. 4–9 for confusion matrices and class-level measures.
+- CDS 303, Sohyun Park. `CDS303_Demo_04.ipynb`, cells 15, 29, and 39–53 for a stratified holdout, evaluation, SHAP sampling, output checks, and plots. The demo uses an ANN, and this project adapts those steps to the forest. `week7_1_ann(3).pdf`, p. 14 for SHAP interpretation.
+- Team working reference. `session3_rf_shap.ipynb`, cells 13, 35–37, 40–42, 50, and 56 for the supplementary K-means settings, Random Forest and TreeSHAP workflows, and sensitivity checks. Cell numbers refer to one-based notebook positions, including Markdown.
+
+## Team contributions and AI disclosure
+
+The primary team notebook contains the feature selection, PCA, original clustering comparison, Ward selection, and small-cluster investigation. Repository history records the Project 3 PCA and clustering changes under the author handle `hllyyllh10`. The supplied teammate notebook contributed the initial Random Forest, TreeSHAP and sensitivity workflows. Repository history separately records Seungeun Choi's Project 2 reporting and source documentation used here. The team should confirm individual Project 3 contribution statements before submission. The working reference does not record an individual author.
+
+OpenAI Codex assisted with the Section 3.5 synthesis, adaptation of the instructor and teammate workflows to Ward labels, construction and execution of Sections 4–7, verification of executed results, and drafting the report. Figures, metrics, and interpretations use the executed Ward-based analysis and the separately fitted sensitivity models. The team should review the interpretations, classification exclusions, and contribution statements before submission.
+
+## Official assignment checklist
+
+Reviewed against the supplied *Final Project 3: Clustering, Classification & Explainable AI* instructions.
+
+| Requirement | Status |
 |---|---|
-| `df` | Integrated dataset |
-| `X` | Original 17 selected features |
-| `X_scaled` | Standardized original features |
-| `scores_df` | PCA scores |
-| `X_cluster` | First ten principal components |
-| `cluster_results_original` | Original-variable K-means results |
-| `cluster_results_pca` | PCA-based K-means results |
-| `cluster_results_hierarchical_original` | Original-variable hierarchical results |
-| `cluster_results_hierarchical_pca` | PCA-based hierarchical results |
-| `final_k` | Selected number of clusters |
-| `final_labels` | Selected cluster labels |
-| `final_df` | Original features with final cluster labels |
-
-## 8. Current Progress and Remaining Tasks
-
-### Task 1 — Clustering
-
-- [x] Reproduce PCA from Final Project 2
-- [x] Evaluate K-means clustering
-- [x] Evaluate hierarchical clustering
-- [x] Compare silhouette scores
-- [x] Apply the elbow method
-- [x] Examine cluster size distributions
-- [x] Compare preliminary cluster profiles
-- [x] Select the final clustering configuration
-- [ ] Produce final cluster visualizations
-- [ ] Present final cluster counts and proportions in the notebook
-
-### Task 2 — Cluster Characterization
-
-- [ ] Generate final cluster profile visualizations
-- [ ] Identify distinguishing characteristics
-- [ ] Finalize descriptive cluster names
-- [ ] Interpret findings in relation to the research question
-
-### Task 3 — Classification
-
-- [ ] Prepare original input features and cluster labels
-- [ ] Perform a train-test split
-- [ ] Train a Random Forest classifier
-- [ ] Generate a confusion matrix
-- [ ] Evaluate accuracy, precision, recall, and F1-score
-
-### Task 4 — SHAP Analysis
-
-- [ ] Generate global feature importance
-- [ ] Generate cluster-specific SHAP beeswarm plots
-- [ ] Interpret feature contributions
-- [ ] Compare SHAP findings with descriptive cluster profiles
-
-### Task 5 — Findings and Discussion
-
-- [ ] Summarize key findings
-- [ ] Address the research question
-- [ ] Discuss implications for MPD Crime Analysts
-- [ ] Discuss limitations and potential improvements
-
-### Final Deliverables
-
-- [ ] Complete and review the notebook
-- [ ] Write the final project report
-- [ ] Update the main repository README
-- [ ] Document team member contributions
-- [ ] Complete the AI usage disclosure
-
-## 9. Current Limitations
-
-- Overall silhouette scores are relatively low, indicating limited cluster separation.
-- PCA retains approximately 82.22% of the original standardized variance.
-- The smallest selected cluster contains only 15 census tracts, which may affect classification evaluation.
-- Crime shares represent crime composition rather than absolute crime counts or crime rates.
-- Observed relationships between crime composition and land use should not be interpreted as causal relationships.
-- Classification performance will indicate how well the classifier reproduces the generated cluster labels rather than independently validating neighborhood types.
-
-## 10. How to Continue
-
-Open [session3.ipynb](./session3.ipynb) and run the existing cells in order.
-
-Continue from:
-
-**Section 2.6 — Final Cluster Visualization & Distribution**
-
-Please preserve the existing clustering results and selected model configuration unless additional changes are discussed with the team.
-
-The final report will be prepared after the remaining analyses are completed.
+| 1. Clustering using PCA results, with input and algorithm rationale, parameters, cluster-count justification, quality metrics, plots, counts, and proportions | Covered in notebook Sections 1–2 and 3.5, and summarized in this report. The final choice considers silhouette and interpretability. |
+| 2. Original-variable profiles, distinguishing or unexpected patterns, descriptive names, and supporting tables and visuals | Covered for all nine clusters in notebook Section 3 and the Ward profiles above. |
+| 3. Justified classifier, Ward targets, eligible predictors, split, preprocessing, settings, and confusion matrix and metrics | Covered in notebook Section 4 for the six proposed classes. Team confirmation of the exclusions remains pending. |
+| 4. Global and class-specific SHAP plots, direction and interpretation of feature contributions, and comparison with cluster profiles | Covered in notebook Section 5 and this report for all six fitted classes. Clusters 6, 8, and 9 have descriptive profiles and no fitted class probabilities or beeswarms. Confirm with the team and check whether the instructor expects SHAP coverage for all nine descriptive clusters. |
+| 5. Key findings, answer to the research question, audience-specific uses, limitations, and future improvements | Covered in notebook Section 7 and the report. |
+| Final report, with research question, audience, integration and PCA summary, methods, results, explanations, tables, and figures | Covered in this report and the linked Project 2 documentation. |
+| Reproducible Python notebook with code, comments, settings, and saved outputs | Project 3 has a previously verified top-to-bottom run. This documentation review used its saved outputs. |
+| Repository overview, three reports, notebooks, sources, and data access | Indexed in the [root README](../README.md). The Project 1 exploration notebook supports its report. A notebook for its separate preliminary service and clustering checks has not been located. |
+| Shared repository contributions and generative AI disclosure | Both team members appear in the repository history. Individual Project 3 contribution statements remain pending team confirmation. AI use is disclosed above. |
+| Same-team GitHub repository, submitted URL, and instructor access | The same repository remote is configured. Publication of the final changes, URL submission, and instructor access remain unverified. |
