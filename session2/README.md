@@ -1,21 +1,21 @@
 # CDS 303 Final Project 2: DC Crime and Land Use
 
 **Team:** Seungeun Choi and Junhwa Hong  
-**Stage:** Data integration, research question refinement, and PCA. Clustering and classification are reserved for a later project stage.
+**Stage:** Data integration and PCA. The [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) uses these inputs for clustering and explanation.
 
 This project examines how the composition of crimes reported in 2025 and land-use composition vary across 206 Washington, DC census tracts. The PCA input contains 17 numerical percentages. Ten components retain 82.22% of standardized variance.
 
 ## Research question and intended audience
 
-**Research question:** How do crime-type proportions and land-use area proportions vary across Washington, DC census tracts, and what tract profiles can later clustering identify from these characteristics?
+**Research question:** How do crime composition and land use vary across Washington, D.C. census tracts, particularly in areas with relatively more commercial land, and what neighborhood profiles can we identify?
 
-The current stage addresses the dimensions of variation. It does not establish tract clusters.
+Session 2 summarizes variation across tracts and selects the PCA input carried into Session 3.
 
-**Intended audience:** Crime analysts at Washington, DC’s Metropolitan Police Department (MPD) who examine local crime patterns. This is a proposed audience; the project was not commissioned or validated by MPD.
+**Intended audience:** Crime analysts at Washington, D.C.’s Metropolitan Police Department (MPD) who examine local crime patterns.
 
-**Relevance:** Total crime counts do not describe the relative frequency of offense types. Comparing offense composition together with land-use composition provides another way to describe differences among tracts.
+**Relevance:** Tracts with similar incident counts can have different offense mixes. Comparing crime and land-use composition together helps describe these differences.
 
-**Potential use:** Analysts could identify comparison tracts and formulate questions for subsequent local analysis, such as why tracts with similar land-use proportions have different offense proportions. This project does not estimate crime risk, establish causation, or determine patrol or investigation priorities.
+**Potential use:** Analysts could select comparison tracts and offense types for follow-up analysis using incident counts, locations, and times.
 
 ## Data sources and reference periods
 
@@ -25,7 +25,7 @@ The current stage addresses the dimensions of variation. It does not establish t
 | [DCGIS Existing Land Use](https://opendata.dc.gov/datasets/DCGIS::existing-land-use) | Supplementary polygons; see the dated metadata clarification below | `Downloads/Existing_Land_Use/` containing exactly one `.shp` and its companion files |
 | [2025 Census TIGER/Line DC tracts](https://www2.census.gov/geo/tiger/TIGER2025/TRACT/tl_2025_11_tract.zip) | Geographic framework; DC state FIPS `11` | `Downloads/tl_2025_11_tract.zip` |
 
-**Land-use metadata clarification, checked November 22, 2026:** The [official metadata](https://www.arcgis.com/sharing/rest/content/items/4dbc33ec9ee44e2092f23ea072501533/info/metadata/metadata.xml?format=default&output=html) The official metadata records updates in August 2025 and August 2026 and identifies an annual update cycle. It describes the latest layer as an August 2026 common-ownership-lot extract using a property-use-code lookup dated August 2025. These dates do not establish a single observation year for all land-use records.
+**Land-use metadata clarification, checked November 22, 2026:** The [official metadata](https://www.arcgis.com/sharing/rest/content/items/4dbc33ec9ee44e2092f23ea072501533/info/metadata/metadata.xml?format=default&output=html) records updates in August 2025 and August 2026 and identifies an annual update cycle. It describes the latest layer as an August 2026 common-ownership-lot extract using a property-use-code lookup dated August 2025. These dates do not establish a single observation year for all land-use records.
 
 We discussed this timing difference with our instructor during an in-person consultation. The instructor explained that broad land-use patterns generally change relatively slowly and advised that the dataset was acceptable as supplementary context for our analysis of crimes reported in 2025.
 
@@ -96,7 +96,7 @@ There are 98 tracts flagged for category-overlap review. Nineteen tracts have un
 
 All percentages use the 0–100 scale. Full land-category percentages, including unresolved overlap, sum to 100%; the nine selected land-use percentages need not sum to 100%. Likewise, arson is excluded from PCA but remains in the crime denominator.
 
-Raw `OFFENSE` and `PRIMARYLU` are categorical. PCA uses tract-level numerical percentages, not categorical labels or arbitrary category codes. The selected 206 × 17 input has no missing, infinite, or constant-valued columns; no imputation was needed.
+Raw `OFFENSE` and `PRIMARYLU` are categorical. PCA uses tract-level numerical percentages, not categorical labels or arbitrary category codes. The 206 × 17 matrix used for PCA contains finite values and all 17 columns vary across tracts.
 
 Arson was excluded because approximately 98.1% of tracts have zero values, so standardization could amplify a few nonzero observations. This is a methodological choice, not proof that arson distorts the result; an inclusion/exclusion sensitivity comparison has not been performed.
 
@@ -130,9 +130,9 @@ PCA follows the instructor’s `CDS303_Demo_06.ipynb`: standardization, full PCA
 
 Values above are converted from the notebook’s displayed ratios rounded to four decimals. Cumulative percentages come from the displayed cumulative column rather than sums of rounded component percentages. PC17’s displayed 0.00% is a rounded result, not a claim of exact zero variance.
 
-![Scree and cumulative explained variance plots](figures/explained_variance.png)
+![Scree and cumulative explained variance plots](../figures/explained_variance.png)
 
-The scree plot shows a gradual decrease rather than a single dominant component. The 80% rule is an explicit selection choice, not a threshold prescribed by the assignment or evidence of an optimal clustering solution.
+The scree plot shows a gradual decrease rather than a single dominant component. We chose 80% as the cumulative threshold. Session 3 checks how the cluster profiles and membership change when the input changes.
 
 ### Component interpretation
 
@@ -153,11 +153,11 @@ The following values are component weights from `pca.components_`, called loadin
 
 These descriptions are tentative summaries of major coefficients, not pre-existing neighborhood labels. A variable may contribute outside the listed set. The source land-use category Other should not be read as a specific facility type, and source Mixed is not the overlap-quality category.
 
-![Weights for all retained components](figures/component_weights_retained.png)
+![Weights for all retained components](../figures/component_weights_retained.png)
 
 ### Biplot and research relevance
 
-![PC1–PC2 biplot](figures/biplot_pc1_pc2.png)
+![PC1–PC2 biplot](../figures/biplot_pc1_pc2.png)
 
 Each point represents one tract. Other theft and commercial land point toward positive PC1; motor vehicle theft and assault point toward negative PC1. Residential land and theft from auto point toward positive PC2. Many points overlap around the origin, with some extending farther along the component directions.
 
@@ -171,29 +171,27 @@ The results identify dimensions of tract variation rather than a single scale of
 2. **Compositions:** Both blocks contain constrained percentages. Relative increases in one category can accompany decreases in others. Standardization does not remove this constraint.
 3. **Sparse records:** Crime totals range from 3 to 600 per tract. Shares in low-count tracts may be unstable. Each tract is weighted equally in this PCA.
 4. **Land uncertainty:** Unresolved overlap and partial mapped coverage remain. Excluding the overlap variable does not remove uncertainty from other land-use shares.
-5. **Unperformed sensitivity checks:** Effects of low crime counts, unresolved-area exclusions, arson inclusion, and alternative composition handling have not been tested. Results are exploratory, not demonstrated to be robust.
+5. **Sensitivity:** Session 3 compares the original 17 features with PCA inputs and checks thresholds of 20 reported records and 50% mapped-area coverage. Arson inclusion and alternative ways to model the compositions remain open questions.
 6. **Units:** Census tracts are the analysis units and need not match lived neighborhoods or police operational boundaries. Tract-level patterns do not establish individual-level relationships.
 
-Clustering and classification are not performed for Project 2. Later clustering can explore tract profiles using retained scores, with component retention reconsidered if later validation warrants it.
+## Handoff to Session 3
+
+The Ward analysis uses PC1–PC10 and describes all nine groups across 206 tracts. The Random Forest takes the 17 original percentage variables and uses the existing Ward labels as targets for six groups with 202 tracts. Its accuracy and SHAP explanations apply to that classifier. Three very small groups are covered in the descriptive profiles.
+
+The [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) also compares Ward on the standardized original variables and checks whether the tract-average Other Theft share remains higher when commercial-oriented tracts are selected using land use alone.
 
 ## Files and reproduction
 
-The documentation bundle intentionally excludes existing notebooks, raw data, and processed CSVs. Add the notebook you already have at the repository root as [CDS303_Final Project2.ipynb]. If retaining another filename, update this link. The three figures here were extracted unchanged from the uploaded notebook outputs, not generated by a new analysis.
-
 | File | Purpose |
 |---|---|
-| `README.md` | Project 2 report, methods, results, discussion, references, and AI disclosure |
-| `figures/` | Existing scree/cumulative, biplot, and retained-weight figures |
+| [Combined tract data](tract_combined_unscaled.csv) | 206 tract rows, including the 17 original percentage variables and diagnostic fields |
+| [Tract crime counts](tract_crime_counts.csv) | Counts used to calculate offense shares |
+| [Resolved land-use areas](tract_land_area_resolved_m2.csv) and [overlap diagnostics](land_overlap_diagnostics.csv) | Inputs and diagnostics for mapped-area shares |
+| [Crime assignment audit](crime_assignment_audit.csv) and [tract changes](crime_tract_changes.csv) | Checks on crime-to-tract assignment |
+| [PCA figures](../figures/) | Scree and cumulative variance, component weights, and the PC1–PC2 biplot |
+| [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) | Reproduces PCA from the merged export and runs clustering, classification, and SHAP |
 
-The supplied notebook metadata identifies Python 3.13.2. Exact installed package versions were not supplied, so this repository does not claim a fully locked environment. Install dependencies with `python -m pip install -r requirements.txt` and select that Python environment as the notebook kernel.
-
-The notebook still expects Windows input paths under `C:\Users\user\Downloads`. The list of raw filenames above documents those assumptions; installing packages does not fix paths. Do not rename input data to an unrelated file. A shapefile requires its companion `.dbf`, `.shx`, and projection information. The full raw-data pipeline has not been rerun in the documentation environment.
-
-Use the notebook from top to bottom. Re-running only the cell that copies `crime_linked` into `crime_spatial_audit` after final original-code matching can overwrite the intended spatial diagnostic. The notebook also writes an early spatial audit to the original output folder before later creating the timestamped preprocessing folder; existing locked files can still block that early export. These existing behaviors were documented, not changed.
-
-The notebook exports preprocessing files under `Downloads/CDS303_Preprocessed_<timestamp>/` and PCA results under `Downloads/CDS303_PCA_<timestamp>/`. Preserve each run together to avoid mixing old coordinate-based aggregates with the final original-code aggregates. Read saved GEOID, tract-code, and case-number fields as strings.
-
-Key existing files to add to the repository if desired are `tract_combined_unscaled.csv` and the PCA input, scores, weights, and explained-variance CSVs from the same final run. The notebook already exports them; this bundle does not regenerate them. Keep the original data snapshots available for reproducibility even if they are distributed separately from GitHub.
+The repository contains the processed export, diagnostics, and figures. Recreating the preprocessing from raw inputs requires the original source snapshots and the local Session 2 notebook. Read GEOIDs, tract codes, and case numbers as strings when reusing the CSVs.
 
 ## Generative AI use
 
