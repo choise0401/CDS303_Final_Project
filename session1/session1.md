@@ -5,68 +5,68 @@
 **CDS 303 · Scientific Data Mining · Final Project**  
 **Team members:** Seungeun Choi and Junhwa Hong
 
+Session 1 began with a crime-only design and considered property assessments for context. The final design combines reported crime with mapped land use. The original assessment plan and trial results are documented below as part of the design history. See [Session 2](../session2/README.md) for the integrated dataset and [Session 3](../session3_ward_rf_shap_revision.ipynb) for the final analysis.
+
 ## 1. Understanding the Explainable Cluster Analysis Framework
 
 We read *A comprehensive framework for explainable cluster analysis* and *Uncovering student profiles. An explainable cluster analysis approach to PISA 2022*. The first paper introduces a four-step framework and its implementation in the Clust-learn Python package. The second applies the framework to student data and shows how numerical cluster labels can become interpretable profiles. Together, they explain both how to build clusters and how to describe what separates them. [R1, R2]
 
 ### 1.1 Purpose of Each Step
 
-| Step | Purpose | Approach described in the papers | Our planned application |
+| Step | Purpose | Approach described in the papers | Application in the final project |
 |---|---|---|---|
-| Data preprocessing | Reduce the influence of missing values, errors, and outliers on the groups found later | A staged approach to missing-data treatment, including deletion and imputation; Isolation Forest for outlier detection | Check crime records, reporting dates, tract codes, and offense categories before calculating tract-level offense percentages |
-| Dimensionality reduction | Summarize related variables with fewer, interpretable dimensions | Sparse PCA (SPCA) for numerical variables and multiple correspondence analysis (MCA) for categorical variables | Standardize the crime percentages and apply PCA; inspect explained variance and component loadings |
-| Clustering | Group observations with similar characteristics | K-means, with cluster validity measures and descriptions using internal and external variables | Apply K-means in the retained PCA space and compare SSE, silhouette scores, cluster sizes, and consistency across initializations |
-| Classification for explainability | Identify which original characteristics help distinguish the generated clusters | A supervised classifier using cluster labels as the target, followed by SHAP explanations | Train Random Forest on the original crime percentages and interpret its predictions using SHAP and cluster summaries |
+| Data preprocessing | Reduce the influence of missing values, errors, and outliers on the groups found later | A staged approach to missing-data treatment, including deletion and imputation; Isolation Forest for outlier detection | Check crime records and tract codes, calculate offense and mapped land-use shares, and join the summaries by GEOID |
+| Dimensionality reduction | Summarize related variables with fewer, interpretable dimensions | Sparse PCA (SPCA) for numerical variables and multiple correspondence analysis (MCA) for categorical variables | Standardize eight crime shares and nine land-use shares, inspect the PCA results, and retain the first ten components |
+| Clustering | Group observations with similar characteristics | K-means, with cluster validity measures and descriptions using internal and external variables | Use Ward on the retained PCA scores and compare it with K-means and Ward on the standardized original variables |
+| Classification for explainability | Identify which original characteristics help distinguish the generated clusters | A supervised classifier using cluster labels as the target, followed by SHAP explanations | Train Random Forest on the 17 original tract variables to reproduce the Ward labels for six groups, then use SHAP and cluster summaries to interpret the predictions |
 
 These steps address different problems. Good preprocessing cannot tell us how many clusters are meaningful, and a good clustering score cannot tell us what a cluster represents. We need the complete workflow to connect the statistical output to our research question. [R1]
 
 ### 1.2 Why Cluster Labels Need Interpretation
 
-A cluster number such as 0 or 1 has no substantive meaning on its own. K-means can produce the requested number of groups even when separation is weak. We therefore need to examine whether the groups reflect useful patterns or are mainly affected by scaling choices, rare offenses, or unusual observations.
+Cluster numbers gain meaning from the characteristics of the tracts assigned to them. A clustering method can return the requested number of groups even when separation is weak. We therefore need to examine whether the groups reflect useful patterns or are mainly affected by scaling choices, rare offenses, or unusual observations.
 
-Validity measures are useful diagnostics. For example, silhouette scores summarize how close observations are to their own cluster relative to other clusters. However, they do not establish that a grouping has a meaningful interpretation. We will also examine each cluster's original offense percentages, distributions, and number of tracts before choosing descriptive names.
+Validity measures are useful diagnostics. For example, silhouette scores summarize how close observations are to their own cluster relative to other clusters. However, they do not establish that a grouping has a meaningful interpretation. We examine each cluster's original crime and land-use percentages and its number of tracts before giving it a descriptive name.
 
 The PISA study illustrates this distinction. It analyzed 30,800 students in Spain, used 74 contextual variables, reduced them to 16 derived variables, and identified seven student profiles. The authors interpreted the profiles using their characteristics and SHAP explanations rather than reporting only cluster numbers. Their XGBoost model achieved a test accuracy of 0.8643. These results demonstrate an application of the framework; they do not determine the appropriate cluster count or expected classification performance for our crime dataset. [R2]
 
 ### 1.3 How Classification Helps Characterize Clusters
 
-After clustering, the generated cluster labels become the target of a supervised model. In our design, the original tract-level crime percentages will be the predictors, and `cluster_label` will be the target. The classifier will learn which combinations of crime characteristics reproduce the group assignments.
+After clustering, the generated cluster labels become the target of a supervised model. The 17 original tract-level crime and land-use percentages are the predictors, and `cluster_label` is the target. The classifier learns which combinations of those variables reproduce the Ward assignments.
 
-Global SHAP summaries will help identify variables that influence the classifier across observations. Local SHAP values will help describe contributions to a particular tract's predicted cluster. We will interpret these alongside the actual offense distributions within each cluster. An influential predictor alone is not enough to name a group without checking the underlying values.
+Global SHAP summaries describe which variables contribute to the classifier across observations. Local SHAP values describe contributions to a particular tract's predicted cluster. We interpret these alongside the observed crime and land-use distributions within each cluster. An influential predictor alone is not enough to name a group without checking the underlying values.
 
-Because the same original crime variables are used to derive and explain the clusters, high classification accuracy will indicate successful reproduction of the assignments. It will not independently validate the clustering or measure the prediction of future crimes. SHAP will explain the Random Forest predictions, rather than establish a causal explanation of K-means assignments.
+Ward labels are created using the full set of tracts. A test split therefore measures how well Random Forest reproduces the fixed labels on tracts held out from classifier training. SHAP explains how the original variables contribute to the classifier's predictions.
 
 ### 1.4 Adapting the Framework to Our Project
 
-Our project follows the four-step explainable cluster analysis framework: data preprocessing, dimensionality reduction, clustering, and classification for interpretation. We use PCA, K-means, Random Forest, and SHAP to adapt the framework rather than reproduce the exact methods used in the papers.
+The final project combines tract-level crime composition and land use. Session 2 applies PCA to standardized crime-type and mapped land-use percentages. Session 3 uses Ward hierarchical clustering on PC1–PC10 and keeps K-means as a comparison. Random Forest and SHAP describe how the original variables distinguish the larger Ward groups.
 
-Unlike our initial crime-only approach, the revised project incorporates both crime composition and land-use characteristics as numerical features. PCA is applied to standardized crime-type proportions and land-use area proportions to identify major dimensions of variation.
-
-In later project stages, K-means clustering will be used to identify neighborhood profiles, while Random Forest and SHAP will help explain which crime and land-use characteristics distinguish the resulting groups. Particular attention will be given to commercial-oriented census tracts.
 ## 2. Research Questions and Study Design
 
 ### 2.1 Main Research Question
 
-> What distinct neighborhood profiles can be identified among Washington, D.C. census tracts based on their reported crime composition and land-use characteristics, particularly in commercial-oriented areas, and which characteristics distinguish these profiles?
+> How do crime composition and land use vary across Washington, D.C. census tracts, particularly in areas with relatively more commercial land, and what neighborhood profiles can we identify?
 
 ### 2.2 Additional Exploratory Question
 
-> Among census tracts with relatively high commercial land-use shares, which combinations of crime composition and other land-use characteristics distinguish the neighborhood profiles identified through clustering?
+> How does the mix of reported offenses differ when tracts with relatively high commercial land-use shares are selected using different criteria?
 
 | Sub-question | Evidence we will examine |
 |---|---|
 | How does crime composition differ across tracts? | Offense percentages and the total number of included records in each tract |
-| Which tracts have similar crime compositions? | PCA-space clusters and their original offense distributions |
-| Which crime characteristics distinguish the groups? | Cluster summaries, Random Forest predictions, and SHAP values |
-| How do property characteristics vary across crime clusters? | Type-specific assessed-value summaries and residential record composition after checking linkage quality |
+| Which tracts share similar crime and land-use profiles? | Ward groups in PCA space and summaries of their original variables |
+| Which variables help distinguish the groups? | Cluster summaries, Random Forest predictions, and SHAP values |
+| Does the commercial profile depend on how tracts are selected? | Compare the joint crime-and-land-use Ward group with a land-use-only group and the top quarter by commercial land share |
 
 ### 2.3 Unit of Analysis and Scope
 
-Each row of the combined dataset represents one Washington, D.C. census tract. Crime records are aggregated into offense-type proportions, while land-use polygons are summarized into area proportions within each tract. The two datasets are integrated using the census tract GEOID.
+Each row of the combined dataset represents one Washington, D.C. census tract. Crime shares use all included crime records in the tract as their denominator. Land-use shares use the tract's mapped area. The two summaries are joined by census tract GEOID.
 
 This study focuses on the composition of reported crimes in 2025 and land-use characteristics, with particular attention to commercial-oriented census tracts. The analysis uses PCA to reduce dimensionality, followed by clustering and classification in later project stages to identify and explain distinct neighborhood profiles.
 
-Crime proportions represent the relative distribution of reported offenses, not population-adjusted crime rates or overall neighborhood safety. The analysis is exploratory and does not establish causal relationships between land use and crime.
+MPD crime analysts are the intended audience. The profiles suggest tracts and offense types for follow-up comparisons using incident counts, locations, and times. The analysis describes the mix of reported offenses and their association with tract land use.
+
 ## 3. Main Dataset: Crime Incidents in 2025
 
 | Item | Description |
@@ -82,7 +82,7 @@ Crime proportions represent the relative distribution of reported offenses, not 
 
 The public dataset covers selected DC Index Crime categories. It does not contain every offense or unreported crime. A report date can differ from the date an offense occurred. The published locations are generalized to the street-block level, so they cannot identify an exact affected property. We will follow the source's date definitions and check its time convention before filtering records. [R3]
 
-We will retain the downloaded CSV as a fixed analysis snapshot and record its download date, row count, reporting period, and field names. Service counts can change as the source is updated.
+The raw service counts can change as the source is updated. Session 2 records the size of the local crime extract and publishes the processed tract-level snapshot.
 
 `NEIGHBORHOOD_CLUSTER`, if present, is an existing geographic designation. It is different from the `cluster_label` generated by our model and will not be treated as the correct answer for our clustering.
 
@@ -99,15 +99,11 @@ We will retain the downloaded CSV as a fixed analysis snapshot and record its do
 | Crime: `OBJECTID` | Source service row identifier | Identifier | Quality checks; excluded from inputs | Use for row inspection; do not assume permanent identity across extracts |
 | Crime: `BLOCK` | Published street-block location | String | Location context; excluded from inputs | Do not treat it as an exact property-address match |
 | Crime: `LATITUDE`, `LONGITUDE` | Published coordinates, degrees | Numerical | Location checks; excluded from inputs | Check suspicious locations; use valid source tract codes for aggregation |
-| Tax: `SSL` | Property record identifier | Categorical identifier | Record tracking and linkage; excluded from inputs | Preserve as a string; reconnect geocoding results to property records |
-| Tax: `PROPERTY_ADDRESS` | Address of the assessed property | String | Geographic assignment; excluded from inputs | Standardize and geocode the property address, not the owner's mailing address |
-| Tax: `LAND_USE_DESCRIPTION` | Property-use category | Categorical | Contextual variable | Identify residential types and distinguish units from whole buildings |
-| Tax: `APPRAISED_VALUE_CURRENT_TOTAL` | Current total assessed value, USD | Numerical | Contextual variable | Check zeros, assessment period, and record type; distinguish assessed value from sale price |
-| Tax: `OTR_NEIGHBORHOOD_CODE`, `OTR_NEIGHBORHOOD_NAME` | Assessment-area identifiers and names | Categorical | Context and geographic checks | Do not assume these areas equal census tracts or crime neighborhood clusters |
+| Existing Land Use: `PRIMARYLU` | Mapped land-use category | Categorical | Source for nine tract-level land-use shares | Summarize exclusive category area after intersecting the polygons with census tracts |
 
 We will exclude identifiers and location codes from the model inputs because their numeric appearance does not make them meaningful distance-based features. Crime fields such as `SHIFT`, `START_DATE`, and `END_DATE` will not enter the basic composition model. Other geographic identifiers, including ward, ANC, and police district, may support presentation but will not be mixed with tract-level predictors. `METHOD` will also be excluded from the basic inputs so that the initial design stays focused on offense composition.
 
-Owner names, mailing addresses, tax amounts, sale prices, and prior or proposed assessments are not needed for the basic design. We will preserve the raw file and select the needed columns in a separate analysis table.
+The property-assessment fields considered during the design stage are listed in Section 5.
 
 ### 4.2 Derived Crime Variables
 
@@ -123,35 +119,31 @@ For each tract, we will divide the number of records in an offense category by t
 | `theft_from_auto_share` | Percentage classified as `THEFT F/AUTO` | Numerical | Clustering and classification input | Represent theft from vehicles, separately from vehicle theft |
 | `other_theft_share` | Percentage classified as `THEFT/OTHER` | Numerical | Clustering and classification input | Capture the remaining theft category in the source |
 | `adw_share` | Percentage classified as `ASSAULT W/DANGEROUS WEAPON` | Numerical | Clustering and classification input | Represent this assault category; it is not limited to firearm incidents |
-| `homicide_share` | Percentage classified as `HOMICIDE` | Numerical | Candidate input, subject to rarity review | Check sparse counts and their influence after standardization |
-| `sex_abuse_share` | Percentage classified as `SEX ABUSE` | Numerical | Candidate input, subject to rarity review | Check the source definition, sparse counts, and influence |
-| `arson_share` | Percentage classified as `ARSON` | Numerical | Candidate input, subject to rarity review | Check whether very few records create unstable, very small clusters |
+| `homicide_share` | Percentage classified as `HOMICIDE` | Numerical | Clustering and classification input | Retained after the review of sparse categories |
+| `sex_abuse_share` | Percentage classified as `SEX ABUSE` | Numerical | Clustering and classification input | Retained after the review of sparse categories |
+| `arson_share` | Percentage classified as `ARSON` | Numerical | Diagnostic | Four reported records in the integrated data, all counted in the crime-share denominator |
 | `crime_record_count` | Total included records in the tract, records | Numerical | Contextual variable | Show the sample size behind each percentage; not population-adjusted |
 | `cluster_label` | Cluster assignment generated later | Categorical | Classification target only | Must never be included as a predictor |
 
-The denominator will include all offense categories retained in the study population. Excluding a rare category from the model inputs will not silently change that denominator. Any category combination or exclusion will be documented with its justification. We will not combine substantively different offenses only because their counts are low.
+The denominator includes all eligible crime records in the tract, including arson. Eight crime shares enter the models. Nine additional variables measure land-use shares, using the mapped area of each tract as the denominator.
 
 ### 4.3 Why These Variables Fit the Question
 
-Percentages let us compare crime composition rather than only crime volume. Two tracts can have the same robbery percentage while having very different numbers of total records. We will therefore report `crime_record_count` alongside composition summaries.
+Tracts with the same robbery percentage can have very different numbers of reported incidents. We retain record counts alongside the offense shares so readers can interpret the percentages. The variables in each compositional block are constrained by their shared denominator, and percentages based on few incidents can vary sharply.
 
-The complete set of offense percentages sums to 100%, making the variables linearly dependent. PCA can summarize the resulting variation, but it does not remove every issue associated with compositional data. Standardization can also give rare categories substantial influence. We will examine these effects when deciding which variables and components to retain.
+### 4.4 Workflow Used in Sessions 2 and 3
 
-### 4.4 Preprocessing and Modeling Plan
+1. Filter crime records by report year and aggregate by valid source tract code. Retain incident counts for interpretation.
+2. Intersect existing land-use polygons with tract boundaries, account for unresolved overlaps, and join both summaries by GEOID.
+3. Standardize the 17 features and retain PC1–PC10, the first set to meet the 80% cumulative explained-variance threshold.
+4. Compare Ward and K-means, then interpret the nine Ward profiles in the original variables. Keep the very small groups as individual case descriptions.
+5. Fit Random Forest on the original 17 variables for the 202 tracts in the six groups with sufficient cases. Use a stratified split, compare against a majority-class baseline, and interpret the model with SHAP.
 
-1. **Fix the analysis snapshot.** Preserve the raw crime CSV and record its download date, columns, row count, and reporting range.
-2. **Inspect record quality.** Check missing offense categories, invalid tract codes, and duplicate records. A repeated CCN alone will not justify deleting a row without inspecting the records.
-3. **Aggregate by tract.** Count each offense category within each valid tract. A category absent within an observed tract receives a count of zero; a missing tract identifier does not become a zero-crime tract.
-4. **Review small denominators.** Tracts with few records can have unstable percentages. A minimum of 20 records is a preliminary sensitivity-check threshold, not a confirmed final rule. We will compare the included tracts and results under alternative choices.
-5. **Define coverage.** The crime file identifies tracts with records. It does not by itself establish a complete list of tracts with no crime records.
-6. **Standardize and reduce dimensions.** Apply standardization and PCA, inspect explained variance and loadings, and retain enough components for the analysis. A two-dimensional visualization will not require fitting K-means on only two components.
-7. **Select and assess clusters.** Compare candidate values of k using the SSE elbow, silhouette scores, cluster sizes, original-variable distributions, and repeated initializations. We will not choose k solely to obtain a preferred interpretation.
-8. **Fit the explanatory classifier.** Use original crime percentages as predictors and generated cluster labels as the target. When cluster sizes permit, use a stratified train-test split. Compare accuracy, macro-F1, and the confusion matrix with a majority-class baseline. Perform any tuning using training data. Very small clusters will require reconsidering the design before forcing a split.
-9. **Interpret the model.** Check the SHAP output dimensions and class order, then examine global and local explanations alongside observed cluster characteristics. Correlated percentages can affect how contributions are shared between predictors, so small importance-ranking differences will not be overinterpreted.
+The classifier evaluation measures reproduction of the fixed full-sample Ward labels among the six included groups.
 
-Our primary classification evaluation will describe reproduction of the fixed full-sample clustering. We will state that the labels were constructed using the full sample. If we also evaluate generalization to held-out observations, we will first split the data, fit standardization, PCA, and K-means on the training set, and assign test observations using those fixed transformations and centroids. These are distinct evaluation settings.
+## 5. Property Assessments Considered in the Initial Design
 
-## 5. Additional Dataset: Property Assessment Records
+The following sections record the initial plan and feasibility checks. The final project uses [DCGIS Existing Land Use](https://opendata.dc.gov/datasets/DCGIS::existing-land-use), which provides mapped land-use polygons that can be summarized directly by tract.
 
 ### 5.1 Source and Purpose
 
@@ -209,11 +201,11 @@ Geocoding and tract assignment remain planned work. If their accuracy or coverag
 | Number of linked residential records per tract | Show the amount of information behind each summary | Do not label it the complete number of homes |
 | Address and record linkage success rates | Assess coverage and potential bias | Report denominators and unresolved matches clearly |
 
-These summaries will provide external context for the crime clusters. A difference in assessed values between clusters will be described as an observed association, not as evidence that crime changes property values.
+These were proposed summaries for the original crime-only design. The final land-use analysis uses mapped area shares.
 
 ## 6. Preliminary Feasibility Checks
 
-The design-stage checks support the feasibility of creating tract-level crime inputs and inspecting the property data. They do not constitute final model results.
+These design-stage checks describe the crime-only trial and the available property assessment file. The joint crime-and-land-use analysis uses the integrated data documented in Session 2.
 
 ### 6.1 Property File Checks
 
@@ -234,7 +226,7 @@ The blank-value checks used empty or whitespace-only CSV values. They do not est
 
 ### 6.2 Crime Service and Trial Aggregation
 
-A preliminary official-service query on November 8, 2026 returned 24,156 records in nine offense categories. Six records lacked tract codes; the remaining 24,150 records were assigned to 206 distinct tract codes. These service counts will be reconciled with the fixed analysis CSV before final modeling. [R3]
+A preliminary official-service query on November 8, 2026 returned 24,156 records in nine offense categories. Six records lacked tract codes; the remaining 24,150 records were assigned to 206 distinct tract codes. The fixed analysis CSV used in Session 2 is a separate snapshot. [R3]
 
 | Offense category | Preliminary service record count |
 |---|---:|
@@ -261,7 +253,7 @@ A trial calculation produced nine tract-level offense percentages. Applying the 
 
 These trial K-means results used `random_state=42` and `n_init=10`. They demonstrate that the aggregation and algorithms can run. They do not establish the final value of k or strong substantive separation. The small clusters and very sparse arson category require further investigation, including repeated initializations and sensitivity to variable choices and the minimum-record threshold.
 
-Final Random Forest and SHAP outputs have not yet been validated, and the property-to-tract linkage has not been completed. Later sessions will report those results after the model design and linkage quality have been assessed.
+The figures in this section describe the preliminary trial. The final Random Forest and SHAP results and the nine Ward profiles are reported in [Session 3](../session3_ward_rf_shap_revision.ipynb).
 
 ## References
 
@@ -271,7 +263,7 @@ Final Random Forest and SHAP outputs have not yet been validated, and the proper
 - **[R4]** Open Data DC / Office of Tax and Revenue. *Integrated Tax System Public Extract Facts*. [Dataset](https://opendata.dc.gov/datasets/DCGIS::integrated-tax-system-public-extract-facts-1/explore) · [Service field definitions](https://services.arcgis.com/neT9SoYxizqTHZPH/arcgis/rest/services/ITSPE_FACTS_05022025/FeatureServer/0)
 - **[R5]** Office of Tax and Revenue. *Office of Tax and Revenue Reports Significant Decline in District of Columbia Commercial Real Estate Values*. [Tax year 2026 assessment announcement](https://otr.cfo.dc.gov/release/office-tax-and-revenue-reports-significant-decline-district-columbia-commercial-real-estate)
 
-Source-check date recorded during research design: November 8, 2026. The property file checks and the live crime-service query refer to different data snapshots; the fixed analysis files will be documented separately.
+Source-check date recorded during research design: November 8, 2026. The property file checks and the live crime-service query refer to different data snapshots; the fixed analysis files are documented in Session 2.
 
 ---
 
