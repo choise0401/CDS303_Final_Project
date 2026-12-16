@@ -4,7 +4,7 @@
 
 **Seungeun Choi · Junhwa Hong · Audience: MPD Crime Analysts**
 
-[Executed notebook](session3_revised.ipynb) · [비교·통합 판단 (한국어)](COMPARISON_KO.md) · [Coverage audit](COVERAGE_AUDIT.md) · [Presentation baseline](../README.md) · [Teammate temporal extension](../extension/README.md)
+[Executed notebook](session3_revised.ipynb) · [비교·통합 판단 (한국어)](COMPARISON_KO.md) · [Coverage audit](COVERAGE_AUDIT.md) · [Presentation baseline](../archive/pre_2026-12-16/README.md) · [Teammate temporal extension](../extension/README.md)
 
 Commercial and institutional profiles both concentrate on other theft, but their typical tracts have similar **reporting-shift** patterns. Institutional land in the focal institutional group is mainly educational and cultural. Larger incident counts make one engineered clustering recipe more repeatable, but do not produce a strong increase in silhouette. These results support deeper interpretation of the existing profiles rather than a claim that one alternative has discovered clearly separated neighborhood types.
 
@@ -359,7 +359,7 @@ The [coverage audit](COVERAGE_AUDIT.md) maps all **22 source cells** and reconci
 - Gathright, J., & Hermann, P. (2024, May 29). [Grocers in D.C. deploy bag bans, receipt scanners in shoplifting battle](https://www.washingtonpost.com/dc-md-va/2024/05/29/dc-grocery-store-theft-security/). *The Washington Post*. Presentation context.
 - DCGIS. [Existing Land Use metadata and code mapping](https://www.arcgis.com/sharing/rest/content/items/4dbc33ec9ee44e2092f23ea072501533/info/metadata/metadata.xml?format=default&output=html). Checked December 16, 2026.
 - OCTO. [DC Crime Cards report-date guidance](https://octo.dc.gov/service/dc-crime-cards). Shift boundaries and anomalies were checked against the archived extract, rather than inferred from the guidance alone.
-- [Project data sources](../README.md#sources); CDS303 Demos 04, 06 and 07, clustering/PCA lectures and Project 3 requirements.
+- [Project data sources](../archive/pre_2026-12-16/README.md#sources); CDS303 Demos 04, 06 and 07, clustering/PCA lectures and Project 3 requirements.
 - Teammate temporal extension, commit [`d55acdb`](https://github.com/choise0401/CDS303_Final_Project/commit/d55acdb32b642d285f214fe667805cefade07a99): audit, H1/H2/H3 checks, homicide sensitivity and A/B/C comparisons. Original artifacts remain available.
 - Original Session 3 notebook: the earlier six-class RF/SHAP remains as a historical baseline. The current notebook extends fitting and SHAP to all nine labels, with common-class-only holdout evaluation and explicit rare training-case explanations.
 - Earlier experiments: institutional source/geometry review, engineered feature/block design and sample-size/pooling stability experiments. Their inputs and scripts are included with provenance.

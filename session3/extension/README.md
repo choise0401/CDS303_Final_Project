@@ -1,6 +1,6 @@
 # When do D.C. neighborhoods report different kinds of crime?
 
-**Project 3 extended analysis for MPD crime analysts** · [Executed notebook](temporal_analysis.ipynb) · [Presentation baseline](../README.md) · [Project 2 integration](../../README.md)
+**Project 3 extended analysis for MPD crime analysts** · [Executed notebook](temporal_analysis.ipynb) · [Presentation baseline](../archive/pre_2026-12-16/README.md) · [Project 2 integration](../../README.md)
 
 Commercial and institutional tracts have different land uses, yet their typical other-theft reports follow similar daily patterns. The largest contrast among the four focal profiles is the midnight share in Cluster 3. Its interpretation changes once we examine how homicide timestamps are recorded.
 
@@ -97,7 +97,7 @@ Following Demo 06, standardize each feature, fit PCA with seed 2000 and explicit
 
 C retains violent share, other theft, crime and land diversity, commercial and institutional shares, day and midnight. It preserves focal contrasts at the cost of explicit residential, vacant and other categories. Evening is recoverable by subtraction. The best retained-PC Ward scores occur at K = 9 for A, 12 for B and 2 for C. C's two-way split (0.295) cannot describe the nine distinct baseline profiles. B combines 36 C2 and nine C4 tracts in one group. B preserves the rare C6, C8 and C9 memberships as groups 8, 6 and 9 respectively. C disperses their four tracts into larger groups. Small groups remain case descriptions.
 
-**Keep A as the primary model.** Timing adds useful distinctions within existing profiles. Neither alternative clearly improves recovery of the detailed land and offense patterns. The [baseline forest and SHAP results](../README.md#shap-explanations) remain unchanged. The six-class forest achieved 85.25% accuracy and 74.55% balanced accuracy. Residential land, other theft and commercial land led globally. Institutional land distinguished C4, and assault and homicide helped identify C3. SHAP explains predictions of labels derived from the same features. Classifier agreement cannot independently validate the clusters. We did not retrain it.
+**Keep A as the primary model.** Timing adds useful distinctions within existing profiles. Neither alternative clearly improves recovery of the detailed land and offense patterns. The [baseline forest and SHAP results](../archive/pre_2026-12-16/README.md#shap-explanations) remain unchanged. The six-class forest achieved 85.25% accuracy and 74.55% balanced accuracy. Residential land, other theft and commercial land led globally. Institutional land distinguished C4, and assault and homicide helped identify C3. SHAP explains predictions of labels derived from the same features. Classifier agreement cannot independently validate the clusters. We did not retrain it.
 
 Inspect [PCA results](tables/pca.csv), [144 comparisons](tables/scores.csv), [sizes and percentages](tables/sizes.csv), [Ward assignments](tables/ward_labels.csv) and [original-variable means](tables/ward_profiles.csv). Group numbers are specific to each model.
 
@@ -112,12 +112,12 @@ MPD analysts could compare high-volume institutional tracts with the rest of C4,
 3. For raw verification, set `CRIME_DIR` before launching the kernel to the directory containing the matching first CSV above. The notebook checks its SHA-256 and refuses a changed snapshot. For a full three-file audit include the second and third files there, or set `CRIME_ALT` to the third file's full path. Only a complete comparison replaces the archived audit. Live exports may differ. A fresh download cannot guarantee reproduction of the historical audit.
 4. Check 206 tracts, 24,145 matched records, 17/20/8 inputs and 10/11/4 retained PCs. Raw and aggregate runs produced identical CSV and PNG checksums.
 
-The [baseline report](../README.md) covers the assignment's nine named profiles, classification, confusion matrix and six fitted-class SHAP plots. This supplement extends clustering evaluation, interpretation and implications. The [project index](../../README.md) links all three stages. Repository publication, team participation and instructor access require separate verification.
+The [baseline report](../archive/pre_2026-12-16/README.md) covers the assignment's nine named profiles, classification, confusion matrix and six fitted-class SHAP plots. This supplement extends clustering evaluation, interpretation and implications. The [project index](../../README.md) links all three stages. Repository publication, team participation and instructor access require separate verification.
 
 ## References and disclosure
 
 - Boessen, A., & Hipp, J. R. (2015). [Close-ups and the scale of ecology: Land uses and the geography of social context and crime](https://escholarship.org/uc/item/0j64t10h). *Criminology, 53*(3), 399–426. DOI 10.1111/1745-9125.12074.
 - Gathright, J., & Hermann, P. (2024, May 29). [Grocers in D.C. deploy bag bans, receipt scanners in shoplifting battle](https://www.washingtonpost.com/dc-md-va/2024/05/29/dc-grocery-store-theft-security/). *The Washington Post*.
-- [Project data sources](../README.md#sources) and [DC Crime Cards reporting-date guidance](https://octo.dc.gov/service/dc-crime-cards). Shift boundaries were checked directly against the extract.
+- [Project data sources](../archive/pre_2026-12-16/README.md#sources) and [DC Crime Cards reporting-date guidance](https://octo.dc.gov/service/dc-crime-cards). Shift boundaries were checked directly against the extract.
 - CDS303 Demos 04, 06 and 07, Week 11 dimensionality reduction, Week 13 clustering lectures and Final Project 3 instructions.
 - **Generative AI disclosure.** OpenAI Codex assisted with source review, code generation, execution, data checks, visualizations, interpretation and writing for this post-presentation extension. The original analyses were preserved.

@@ -48,7 +48,7 @@
 ## 수정 위치와 재현 범위
 
 - 새 폴더의 [통합 노트북](session3_revised.ipynb)과 [영문 README](README.md)를 주 분석 문서로 사용함.
-- 기존 `session3/session3.ipynb`와 팀원의 `session3/extension/`은 비교 근거로 남김. 원래 결과를 덮어쓰지 않음.
+- 기존 `session3/archive/pre_2026-12-16/session3.ipynb`와 팀원의 `session3/extension/`은 비교 근거로 남김. 원래 결과를 덮어쓰지 않음.
 - 노트북은 집계 입력에서 가설·군집·반복 실험·RF·SHAP·그림을 다시 계산함. 원자료와 동일한 모든 공간 교차 연산을 기본 실행에서 다시 하는 것은 아님. Institutional 공간 집계는 기존 결과의 면적 보존과 snapshot 일치를 검증함.
 - 2023/2024/2025년을 합쳐도 지역은 206개임. 206개보다 많은 새 지역이 들어왔을 때의 효과는 검증하지 못함.
 - 교수님이 말씀하신 lab session에서의 중간 논의는 뒤늦은 수정으로 대체할 수 없으므로, 문서에서 이를 수행했다고 주장하지 않음.

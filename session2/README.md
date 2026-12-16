@@ -3,7 +3,7 @@
 # CDS 303 Final Project 2: DC Crime and Land Use
 
 **Team:** Seungeun Choi and Junhwa Hong  
-**Stage:** Data integration and PCA. The [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) uses these inputs for clustering and explanation.
+**Stage:** Data integration and PCA. The [Session 3 notebook](../session3/professor_feedback/session3_revised.ipynb) uses these inputs for clustering and explanation.
 
 This project examines how the composition of crimes reported in 2025 and land-use composition vary across 206 Washington, DC census tracts. The PCA input contains 17 numerical percentages. Ten components retain 82.22% of standardized variance.
 
@@ -180,7 +180,7 @@ The results identify dimensions of tract variation rather than a single scale of
 
 The Ward analysis uses PC1–PC10 and describes all nine groups across 206 tracts. The current Random Forest takes the original 17 shares and fits all nine Ward targets on 145 training tracts; 61 test tracts represent the six assessable common classes. The four rare tracts remain training-only, with explicit case explanations and no rare-class holdout performance claim. See the current final report for the revised classifier; this PCA is unchanged.
 
-The [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) also compares Ward on the standardized original variables and checks whether the tract-average Other Theft share remains higher when commercial-oriented tracts are selected using land use alone.
+The [Session 3 notebook](../session3/professor_feedback/session3_revised.ipynb) also compares Ward on the standardized original variables and checks whether the tract-average Other Theft share remains higher when commercial-oriented tracts are selected using land use alone.
 
 ## Files and reproduction
 
@@ -191,7 +191,7 @@ The [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) also compares 
 | [Resolved land-use areas](tract_land_area_resolved_m2.csv) and [overlap diagnostics](land_overlap_diagnostics.csv) | Inputs and diagnostics for mapped-area shares |
 | [Crime assignment audit](crime_assignment_audit.csv) and [tract changes](crime_tract_changes.csv) | Checks on crime-to-tract assignment |
 | [PCA figures](../figures/) | Scree and cumulative variance, component weights, and the PC1–PC2 biplot |
-| [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) | Reproduces PCA from the merged export and runs clustering, classification, and SHAP |
+| [Session 3 notebook](../session3/professor_feedback/session3_revised.ipynb) | Reproduces PCA from the merged export and runs clustering, classification, and SHAP |
 
 The repository contains the processed export, diagnostics, and figures. Recreating the preprocessing from raw inputs requires the original source snapshots and the local Session 2 notebook. Read GEOIDs, tract codes, and case numbers as strings when reusing the CSVs.
 
