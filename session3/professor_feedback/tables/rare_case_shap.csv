@@ -1,0 +1,13 @@
+GEOID,Cluster,Feature,Share (%),SHAP contribution,Fitted class probability,Scope
+11001000703,8,Residential land,31.39604398690878,0.09354285664390773,0.61,Training case only; not validation
+11001000703,8,Mixed land,31.23737280887514,0.05911952328286134,0.61,Training case only; not validation
+11001000703,8,Commercial land,0.0,0.0568664282921236,0.61,Training case only; not validation
+11001002202,6,Residential land,31.465634596049057,0.10315023746108637,0.58,Training case only; not validation
+11001002202,6,Religious land,65.17566766896806,0.06442833265522495,0.58,Training case only; not validation
+11001002202,6,Vacant land,0.0034002158640106,0.06413833274506033,0.58,Training case only; not validation
+11001009901,9,Recreational land,39.76849194953356,0.11983476030814927,0.67,Training case only; not validation
+11001009901,9,Residential land,29.63334200130315,0.09491118980455213,0.67,Training case only; not validation
+11001009901,9,Other theft,50.0,0.06156619018962374,0.67,Training case only; not validation
+11001980000,9,Recreational land,35.13551216772212,0.12135999841731973,0.58,Training case only; not validation
+11001980000,9,Residential land,0.0,0.10270249940309441,0.58,Training case only; not validation
+11001980000,9,Commercial land,16.2258145342358,0.04256190461077494,0.58,Training case only; not validation

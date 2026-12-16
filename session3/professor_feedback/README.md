@@ -1,4 +1,6 @@
-# Session 3: Crime, land use, reporting time and clustering robustness
+# Final Project 3: Clustering, Classification & Explainable AI
+
+**DC crime and land-use profiles, reporting time and robustness**
 
 **Seungeun Choi · Junhwa Hong · Audience: MPD Crime Analysts**
 
@@ -37,16 +39,16 @@ The hypotheses were developed **after the presentation and after seeing the orig
 
 The teammate's raw extract and the local raw extract have different SHA-256 hashes. The local 2025 raw file matches Project 2 case–tract multiplicities and every saved tract/offense/shift count, including weekend counts, exactly. This supports aggregate agreement, not byte identity. [Provenance](data/provenance.json), the [snapshot audit](data/snapshot_audit.csv) and [annual source hashes](sample_size/data/source_manifest.json) distinguish the sources. Raw incident files are not duplicated in this folder.
 
-## Hypotheses: what the evidence actually says
+## Hypotheses and a separate methodological check
 
-[Boessen and Hipp (2015)](https://doi.org/10.1111/1745-9125.12074) motivate considering multiple land uses and spatial scales. Their crime count/rate study is not direct evidence for our tract-composition hypotheses. The presentation's [Gathright and Hermann (2024) grocery-theft account](https://www.washingtonpost.com/dc-md-va/2024/05/29/dc-grocery-store-theft-security/) motivates a local theft question. It does not establish that the source's broad other-theft category is shoplifting. H1–H3 are our own predictions; H4 addresses the sample-size suggestion.
+[Boessen and Hipp (2015)](https://doi.org/10.1111/1745-9125.12074) motivate considering multiple land uses and spatial scales. Their crime count/rate study is not direct evidence for our tract-composition hypotheses. The presentation's [Gathright and Hermann (2024) grocery-theft account](https://www.washingtonpost.com/dc-md-va/2024/05/29/dc-grocery-store-theft-security/) motivates a local theft question. It does not establish that the source's broad other-theft category is shoplifting. H1–H3 are our own predictions; The sample-size experiment separately addresses the instructor’s methodological suggestion.
 
 | Hypothesis | Measurement | Observed evidence | Judgment |
 |---|---|---|---|
 | H1: commercial land accompanies a larger other-theft share | Continuous tract shares; Spearman/Pearson; count restriction | Spearman 0.524 overall and 0.564 among 169 tracts with at least 50 reports | Descriptive support; neither rate nor causal effect |
 | H2: diverse land use accompanies diverse crime | Normalized Shannon entropy over nine land and nine crime categories | Spearman −0.020 overall and −0.059 with at least 50 reports; removing arson leaves about −0.020 overall | Little support for an overall monotone relationship |
 | H3: institutional theft is more daytime-oriented and commercial theft more evening/night-oriented | Within-other-theft report shares; equal-tract, pooled and count-restricted comparisons | Typical-tract gaps below two percentage points; evening ordering reverses under count restriction; pooled C4 is more evening-oriented | Weak, weighting-sensitive evidence; occurrence mechanism unresolved |
-| H4: increasing observations improves clustering | Geographic-N resampling, pooled incident counts and count control under fixed recipes | No consistent geographic-N silhouette increase; pooling improves the engineered recipe's repeatability more than its silhouette | More rows do not guarantee better separation |
+| Methodological check: increasing observations improves clustering | Geographic-N resampling, pooled incident counts and count control under fixed recipes | No consistent geographic-N silhouette increase; pooling improves the engineered recipe's repeatability more than its silhouette | More rows do not guarantee better separation |
 
 ![Continuous associations before interpreting clusters](figures/associations.png)
 
@@ -98,6 +100,28 @@ C3 and C5 share a vacant-enriched description, but differ in assault share (11.9
 
 The [profile brief](tables/profile_brief.csv), [full profiles](tables/ward_profiles.csv) and [pair contrasts](tables/overlapping_label_contrasts.csv) make the numerical basis reviewable. C6/C8/C9 contain one, one and two tracts; they remain descriptive cases and do not support population-level conclusions.
 
+## Complete named cluster summary
+
+The final descriptive partition uses **all 206 tracts in nine Ward groups**. Names describe multivariate enrichment, not exclusive land-use classes. Percentages below are the proportion of observations; land/crime percentages in profile tables are equal-tract means of original shares. C6/C8/C9 are explicitly rare cases.
+
+| Cluster | Name | Tracts | Percent of tracts |
+|---|---|---|---|
+| 1 | Residential / mixed theft | 91 | 44.17% |
+| 2 | Residential with higher commercial share / other theft | 44 | 21.36% |
+| 3 | Vacant-enriched / violent composition | 27 | 13.11% |
+| 4 | Institutional-enriched / other theft | 15 | 7.28% |
+| 5 | Vacant-enriched / vehicle theft | 15 | 7.28% |
+| 6 | Rare religious case | 1 | 0.49% |
+| 7 | Other land use / theft mix | 10 | 4.85% |
+| 8 | Rare mixed/vacant case | 1 | 0.49% |
+| 9 | Rare recreational cases | 2 | 0.97% |
+
+![Cluster counts, proportions and a limited two-PC projection](figures/cluster_sizes_and_projection.png)
+
+The Ward fit uses ten PCs, retaining 82.22%. PC1–PC2 retain only 28.42%; the projection is a display of membership, not proof of good separation. Ward linkage with Euclidean distance favors compact groups. K=2–13, original-variable profiles, rare-case content and practical comparison needs are considered alongside silhouette, rather than maximizing one score. K=9 retains detailed original-feature contrasts but is not a unique natural partition: silhouette is 0.1785 and subsample stability is weak. The five-group alternatives provide coarser, more repeatable comparisons at the cost of different feature emphasis/resolution.
+
+C7's correct name is **Other land use / theft mix**, based on its 55.1% Other land mean. An earlier generated industrial label was incorrect and has been corrected in code, figures and this report. C5, rather than C7, has the notable industrial-land contrast with C3.
+
 ## Models, feature selection and common-space evaluation
 
 | Model | Inputs and transformation | Role |
@@ -148,24 +172,134 @@ The 30 paired stability repetitions refit preprocessing and clustering on 80% of
 
 ## Classification and explanations
 
-The 100-tree Random Forest predicts six retained Ward labels from the 17 original shares. C6/C8/C9's four tracts are excluded from classification, not merged or removed from descriptive profiling. A stratified 70:30 split gives 141 training and 61 test tracts. Cross-validation uses only training data and the same five folds for RF and a majority-class baseline.
+### One nine-label surrogate; explicit limits on test coverage
 
-| Held-out label reproduction | Accuracy | Balanced accuracy | Macro F1 |
-|---|---:|---:|---:|
-| Random Forest | 85.25% | 74.55% | 0.786 |
-| Majority baseline | 44.26% | 16.67% | 0.102 |
+The target is the **same nine Ward labels used in clustering and profiling**. No cluster is merged, dropped or assigned a new label for RF. Inputs are exactly the 17 original crime/land shares, excluding GEOID, labels and membership-derived quantities. A 100-tree Random Forest (seed 42, default square-root feature sampling and unrestricted depth) provides a manageable nonlinear surrogate for a small 206-tract dataset and supports probability TreeSHAP. An ANN is not required and is not added without a methodological need. RF does not need the classifier's inputs to be standardized or replaced by PCs.
 
-TreeSHAP explains held-out class probabilities using 100 training tracts as background; summed contributions are checked against the forest's probabilities. Residential land, other theft and commercial land lead the global average. Institutional land matters particularly for C4. The notebook includes all six class-specific beeswarms and directional summaries. These are explanations of the surrogate's use of features, not causal effects or independent validation of labels that were constructed from the full dataset.
+Of 206 tracts, the six common classes contain 202. A stratified 70:30 split of those gives 141 training and 61 test tracts. The four C6/C8/C9 cases stay in training because a singleton class cannot supply independent training and test observations. **The final fit uses 145 training tracts, all nine labels and 61 disjoint test tracts.** Rare cases are neither duplicated nor synthesized. Five-fold training-only CV validates common-class tracts while retaining the four rare training cases in each fitting fold. Both models use the same folds.
 
-![Global surrogate explanations](figures/shap_global.png)
+Test metrics below summarize the six labels represented in the holdout. They are **not nine-class generalization estimates**. The rare rows in the confusion matrix have zero support, not zero estimated recall. Clustering used all 206 tracts before splitting, so even common-class performance measures reproduction of a full-data partition rather than external validation or future crime prediction.
 
-The original data-quality checks and commercial-share/land-only definitions are recomputed in [quality sensitivity](tables/baseline_quality_sensitivity.csv) and [definition sensitivity](tables/commercial_definition_sensitivity.csv). Land-only group selection does not use crime, reducing reliance on the combined-feature partition when describing an other-theft contrast. It remains a same-data descriptive association.
+| Held-out label reproduction | Correct | Accuracy | Macro precision | Macro recall | Macro F1 |
+|---|---:|---:|---:|---:|---:|
+| Nine-label Random Forest | 52/61 | 85.25% | 94.19% | 72.33% | 0.792 |
+| Majority baseline | 27/61 | 44.26% | 7.38% | 16.67% | 0.102 |
 
-The alternative definitions do not all give the same story. The top-quarter and top-tenth commercial-share rules show other-theft gaps of 16.77 and 23.00 percentage points, while the most-commercial group in land-only K-means K=3 shows only 0.76 points. That broader group combines different profiles. Consequently, the large combined-Ward gap (24.56 points) cannot be generalized to every commercial-area definition; crime was also used to construct the Ward labels. This qualification complements the positive continuous H1 association.
+Training-only RF CV averages are accuracy 0.816 (SD 0.060), common-class macro recall 0.726 (0.144) and macro F1 0.742 (0.156). Fold variation and small class supports limit confidence. C5 recall is 2/5 and C7 recall 2/3; the overall accuracy must not obscure them.
+
+![Confusion matrix with rare classes explicitly marked as unassessed](figures/rf_confusion.png)
+
+| Cluster | Test support | Precision | Recall | F1 |
+|---|---|---|---|---|
+| 1 | 27 | 0.794 | 1.000 | 0.885 |
+| 2 | 13 | 0.857 | 0.923 | 0.889 |
+| 3 | 8 | 1.000 | 0.750 | 0.857 |
+| 4 | 5 | 1.000 | 0.600 | 0.750 |
+| 5 | 5 | 1.000 | 0.400 | 0.571 |
+| 6 | 0 | Not estimable | Not estimable | Not estimable |
+| 7 | 3 | 1.000 | 0.667 | 0.800 |
+| 8 | 0 | Not estimable | Not estimable | Not estimable |
+| 9 | 0 | Not estimable | Not estimable | Not estimable |
+
+Full [split counts](tables/rf_split_counts.csv), [class metrics](tables/rf_class_metrics.csv), [test metrics](tables/rf_test_metrics.csv) and [CV folds](tables/rf_cv_folds.csv) are available.
+
+### Global SHAP
+
+TreeSHAP explains held-out **probabilities for all nine outputs**. The training-only reference contains all four rare cases plus 96 randomly selected common training tracts, giving a deliberately documented 100-tract reference rather than a citywide exposure distribution. Probability reconstruction is checked. Mean absolute SHAP is computed over the 61 test tracts and nine outputs; no training case enters that global held-out importance calculation.
+
+Residential land (0.0386), other theft (0.0241) and commercial land (0.0154) lead globally. These are average absolute probability contributions, not PCA variance, causal effects or crime risk. Averaging over outputs can hide a class-specific institutional or recreational signal.
+
+![Global nine-label surrogate explanations on held-out tracts](figures/shap_global.png)
+
+### SHAP compared with each descriptive profile
+
+Each descriptive mean says what a group looks like. SHAP says which inputs this fitted surrogate uses to distinguish a class probability against its reference. A high mean need not be the strongest separator if that feature is also common elsewhere. Signs vary with the other features; a median-split summary does not establish monotonicity. The nine comparisons below are supported by the [direction table](tables/rf_shap_directions.csv), [mean absolute importance](tables/rf_shap_importance.csv) and explicit rare-case explanations.
+
+| Cluster | Observed profile | Model explanation | Comparison and limit |
+|---|---|---|---|
+| 1 | Residential 70.3%; other theft 37.9% | Higher residential values raise C1 probability; higher other theft lowers it. | Consistent with a more residential, less other-theft-dominated profile than C2. |
+| 2 | Residential 36.5%, commercial 25.9%; other theft 63.4% | Other theft is the leading separator; high residential values pull away. Very high commercial values often add support. | Commercial land helps, but the forest does not apply a universal positive effect above the city median. C2 is relatively commercial, not majority-commercial. |
+| 3 | Vacant 30.8%; assault 11.9%, homicide 2.64% | Homicide and assault lead this output; high theft-from-auto values tend to pull away. | Violent composition distinguishes C3 from the other vacant-enriched profile C5. This is not an estimate of violent-crime risk. |
+| 4 | Institutional 42.9%; other theft 56.6% | Very high institutional values give strong positive support; high residential values pull away. | Institutional use is class-specific even though it is not the largest global feature. Moderate above-median values need not have positive contributions. |
+| 5 | Vacant 30.4%, industrial 8.13%; vehicle theft 27.4%, theft from auto 26.0% | Industrial land is the leading model separator, despite the vehicle-theft profile name. | SHAP adds information beyond the largest crime shares: industrial mean is only 0.34% in C3. Recall is 2/5, so the result is weakly supported by the small test set. |
+| 6 | One tract; religious land 65.2% | Own training case: religious +0.064 and residential +0.103 probability contributions. | Case-specific consistency, not a population pattern. The held-out output summary has no true C6 member; fitted training probability 0.58 is not validation. |
+| 7 | Other land use 55.1%; residential 20.3% | Other land use leads this output; extreme values add support while high residential values pull away. | Correct name: Other land use / theft mix. The previous industrial label was not supported. The broad Other source category does not identify a specific venue function. |
+| 8 | One tract; vacant 37.4%, mixed 31.2%, residential 31.4% | Own training case: mixed +0.059, residential +0.094 and zero commercial +0.057. | The forest uses a combination rather than mixed land alone. Training-case probability 0.61 cannot establish generalization. |
+| 9 | Two tracts; recreational mean 37.5% | Own training cases: recreational adds about +0.120/+0.121, with lower residential shares also adding support. | Consistent with the observed recreational cases; fitted probabilities 0.67/0.58 are in-sample descriptions. No rare-class holdout performance is estimable. |
+
+### Summary plots for all nine outputs
+
+Every plot uses the same 61 held-out tracts, including outputs for which the holdout has no true members. C6/C8/C9 panels explain predicted probabilities on that common context; they do not evaluate rare-case accuracy. Their observed training cases are additionally explained below. Each plot includes a readable name and scope label.
+
+**C1 — Residential / mixed theft**
+
+![C1 probability SHAP summary](figures/shap_class_1.png)
+
+**C2 — Residential with higher commercial share / other theft**
+
+![C2 probability SHAP summary](figures/shap_class_2.png)
+
+**C3 — Vacant-enriched / violent composition**
+
+![C3 probability SHAP summary](figures/shap_class_3.png)
+
+**C4 — Institutional-enriched / other theft**
+
+![C4 probability SHAP summary](figures/shap_class_4.png)
+
+**C5 — Vacant-enriched / vehicle theft**
+
+![C5 probability SHAP summary](figures/shap_class_5.png)
+
+**C6 — Rare religious case**
+
+![C6 probability SHAP summary](figures/shap_class_6.png)
+
+**C7 — Other land use / theft mix**
+
+![C7 probability SHAP summary](figures/shap_class_7.png)
+
+**C8 — Rare mixed/vacant case**
+
+![C8 probability SHAP summary](figures/shap_class_8.png)
+
+**C9 — Rare recreational cases**
+
+![C9 probability SHAP summary](figures/shap_class_9.png)
+
+### Rare observed cases: local training explanations
+
+These four waterfalls explain the actual one/two-observation profiles using the same model and background. They are marked **TRAINING CASE**, cannot validate rare-class generalization and must not be interpreted as stable population effects. In particular, a model can reproduce a distinctive training case without identifying a general neighborhood type. Their [signed contributions and fitted probabilities](tables/rare_case_shap.csv) are retained separately.
+
+![Training-case explanation for 11001000703](figures/shap_rare_case_11001000703.png)
+
+![Training-case explanation for 11001002202](figures/shap_rare_case_11001002202.png)
+
+![Training-case explanation for 11001009901](figures/shap_rare_case_11001009901.png)
+
+![Training-case explanation for 11001980000](figures/shap_rare_case_11001980000.png)
+
+### Definition and data-quality sensitivity
+
+The original count/coverage checks and commercial-share/land-only definitions are recomputed in [quality sensitivity](tables/baseline_quality_sensitivity.csv) and [definition sensitivity](tables/commercial_definition_sensitivity.csv). Land-only selection avoids using crime to select the comparison group, but remains a same-data association. The top-quarter and top-tenth commercial-share rules yield other-theft gaps of 16.77 and 23.00 percentage points, while the most-commercial land-only K=3 group yields only 0.76 points. The combined-Ward gap of 24.56 points therefore cannot be generalized to every definition; crime itself helped construct those Ward labels.
+
+## Three findings and the research question
+
+1. **Commercial enrichment accompanies more other theft in the offense mix, but the commercial-area definition matters.** The continuous association persists with a count restriction, while land-only clustering produces a much smaller contrast than commercial-share cutoffs. A combined-feature cluster difference alone is not independent confirmation.
+2. **Similar theft composition does not imply different reporting schedules.** The typical C2/C4 other-theft shift gaps are small and weighting-sensitive. C4 institutional area is predominantly educational and cultural. The data do not support a simple institutional-day/commercial-night occurrence claim, and homicide midnight conventions change part of the violent-timing interpretation.
+3. **The tracts support useful comparative profiles more strongly than sharply separated neighborhood types.** Land diversity does not track crime diversity overall; overlapping residential/vacant profiles differ in offense mix and class-specific discriminators. More reports improve the engineered recipe's repeatability much more than its silhouette.
+
+The research question is **partly answered**: we characterize composition and interpretable contrasts across tracts, especially commercial/institutional and the two vacant-enriched profiles. We do not establish natural boundaries, causal land-use mechanisms, occurrence schedules, population-adjusted risk or generalization for the rare profiles.
 
 ## Practical interpretation and presentation
 
-For MPD analysts, the actionable analytical next steps are to verify high-volume institutional tracts, inspect reporting delays and midnight defaults by offense, and compare offense composition among places with similar land uses. Venue identity, actual opening hours and exposure measures would be needed before a staffing or risk inference. The data do not establish that institutional incidents occur during the day or commercial incidents at night.
+For MPD analysts, these findings inform specific comparisons and checks:
+
+- **Other-theft audit comparisons:** match tracts on commercial share and report volume, then compare offense composition. Inspect how results change under continuous land shares and land-only definitions before treating a combined cluster as an operational area.
+- **Institutional venue follow-up:** start with the high-volume C4 tracts, connect their educational/cultural parcel subtypes to verified venue identifiers and inspect whether other theft denotes the same event types. Do not classify a post office by name without its parcel/use code.
+- **Reporting-time dashboard quality:** flag default 00:00 homicide records and investigate report delays before describing a midnight occurrence pattern or using that chart to argue for a shift allocation.
+
+ Venue identity, actual opening hours and exposure measures would be needed before a staffing or risk inference. The data do not establish that institutional incidents occur during the day or commercial incidents at night.
 
 The revised presentation can use six main slides:
 
@@ -207,9 +341,13 @@ python rebuild_institutional_geometry.py --land-zip /path/to/Existing_Land_Use.z
 
 The default `RERUN_SAMPLE_EXPERIMENTS=True` regenerates the 894 sample/period/count-control/stability fits. Set it to `False` for a faster review of the archived local experiment outputs. The additional nine weight/K combinations and 270 subsample fits run separately in the main notebook. All outputs are written under this revision folder; neither the original baseline nor the teammate extension is overwritten.
 
-Reproduction checks include all tract/offense counts, shift/weekend counts, baseline group sizes `[91,44,27,15,15,1,10,1,2]`, valid entropy inputs, share totals, C4 institutional area conservation, 206 labels per model, 30 stability repetitions per period/recipe, the 202/17 classifier subset, disjoint train/test IDs, and SHAP probability reconstruction. Executed versions (`tables/executed_versions.json`, available after running the notebook) record the runtime.
+Reproduction checks include all tract/offense counts, shift/weekend counts, baseline group sizes `[91,44,27,15,15,1,10,1,2]`, valid entropy inputs, share totals, C4 institutional area conservation, 206 labels per model, 30 stability repetitions per period/recipe, the 206/17 classifier input, nine fitted labels, 145/61 split and unassessed rare-class holdout metrics, disjoint train/test IDs, and SHAP probability reconstruction. Executed versions (`tables/executed_versions.json`, available after running the notebook) record the runtime.
 
 The archived institutional allocation is an archived spatial result. Recomputing polygon intersections additionally requires GDAL and the original shapefile ZIPs. The main notebook reproduces the subtype summaries and verifies area conservation; it does not claim to recreate those source geometries. A live current layer may differ. Raw annual reaggregation likewise requires the hashed incident CSVs; provided tract–offense aggregates suffice for every included clustering experiment.
+
+## Rubric coverage and reproducible deliverables
+
+The [rubric checklist](RUBRIC_CHECKLIST.md) links every required analysis component, including all nine names/counts/proportions, nine fitted target labels, nine SHAP summaries and profile comparisons. Held-out validation of C6/C8/C9 remains unidentifiable from one/two cases and is not claimed. [Data and access instructions](../../DATA_ACCESS.md) explain default versus optional raw modes and the restored earlier-stage notebooks.
 
 ## Completeness check against the teammate analysis
 
@@ -223,7 +361,7 @@ The [coverage audit](COVERAGE_AUDIT.md) maps all **22 source cells** and reconci
 - OCTO. [DC Crime Cards report-date guidance](https://octo.dc.gov/service/dc-crime-cards). Shift boundaries and anomalies were checked against the archived extract, rather than inferred from the guidance alone.
 - [Project data sources](../README.md#sources); CDS303 Demos 04, 06 and 07, clustering/PCA lectures and Project 3 requirements.
 - Teammate temporal extension, commit [`d55acdb`](https://github.com/choise0401/CDS303_Final_Project/commit/d55acdb32b642d285f214fe667805cefade07a99): audit, H1/H2/H3 checks, homicide sensitivity and A/B/C comparisons. Original artifacts remain available.
-- Original Session 3 notebook: six-class RF, training-only CV, probability SHAP, data-quality and commercial-definition checks. Recomputed here from the original 17 shares.
+- Original Session 3 notebook: the earlier six-class RF/SHAP remains as a historical baseline. The current notebook extends fitting and SHAP to all nine labels, with common-class-only holdout evaluation and explicit rare training-case explanations.
 - Earlier experiments: institutional source/geometry review, engineered feature/block design and sample-size/pooling stability experiments. Their inputs and scripts are included with provenance.
 
 **Generative AI disclosure.** OpenAI Codex assisted with source comparison, adapting and generating code, execution, checks, visualizations, interpretation and drafting. This disclosure describes assistance with the revision; it does not claim that model validation or the team review can establish causal or independent validity.
@@ -240,13 +378,13 @@ The source extension's remaining four figures are retained here as well as in th
 
 ![Baseline profile means and their standardized deviations](figures/profiles.png)
 
-The other diagnostics and all six class-specific SHAP figures are available at full resolution:
+The additional diagnostics are available at full resolution; all nine SHAP summaries and four training-case explanations appear above:
 
 | Figure | Link |
 |---|---|
 | More years and the same 206 tracts | [Pooled-year comparison](sample_size/outputs/02_pooled_years.png) |
 | Holding the pooled offense composition fixed while changing record counts | [Incident-count control](sample_size/outputs/03_incident_count_control.png) |
-| Held-out reproduction of six baseline labels | [RF confusion matrix](figures/rf_confusion.png) |
+| Nine-label RF with holdout limited to six common classes | [RF confusion matrix](figures/rf_confusion.png) |
 | C1 probability contributions | [SHAP C1](figures/shap_class_1.png) |
 | C2 probability contributions | [SHAP C2](figures/shap_class_2.png) |
 | C3 probability contributions | [SHAP C3](figures/shap_class_3.png) |

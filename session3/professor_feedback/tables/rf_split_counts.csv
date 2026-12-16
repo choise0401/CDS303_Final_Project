@@ -1,7 +1,10 @@
-Ward cluster,Train,Test
-1,64,27
-2,31,13
-3,19,8
-4,10,5
-5,10,5
-7,7,3
+Ward cluster,Train,Test,Name,Evaluation scope
+1,64,27,Residential / mixed theft,Held-out cases available
+2,31,13,Residential with higher commercial share / other theft,Held-out cases available
+3,19,8,Vacant-enriched / violent composition,Held-out cases available
+4,10,5,Institutional-enriched / other theft,Held-out cases available
+5,10,5,Vacant-enriched / vehicle theft,Held-out cases available
+6,1,0,Rare religious case,Training cases only; no held-out metric
+7,7,3,Other land use / theft mix,Held-out cases available
+8,1,0,Rare mixed/vacant case,Training cases only; no held-out metric
+9,2,0,Rare recreational cases,Training cases only; no held-out metric

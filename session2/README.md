@@ -1,3 +1,5 @@
+> **Runnable notebook:** [CDS303_Project2.ipynb](CDS303_Project2.ipynb). Restored integration/PCA workflow with archived-CSV default mode and optional raw reconstruction. [Data access](../DATA_ACCESS.md).
+
 # CDS 303 Final Project 2: DC Crime and Land Use
 
 **Team:** Seungeun Choi and Junhwa Hong  
@@ -176,7 +178,7 @@ The results identify dimensions of tract variation rather than a single scale of
 
 ## Handoff to Session 3
 
-The Ward analysis uses PC1–PC10 and describes all nine groups across 206 tracts. The Random Forest takes the 17 original percentage variables and uses the existing Ward labels as targets for six groups with 202 tracts. Its accuracy and SHAP explanations apply to that classifier. Three very small groups are covered in the descriptive profiles.
+The Ward analysis uses PC1–PC10 and describes all nine groups across 206 tracts. The current Random Forest takes the original 17 shares and fits all nine Ward targets on 145 training tracts; 61 test tracts represent the six assessable common classes. The four rare tracts remain training-only, with explicit case explanations and no rare-class holdout performance claim. See the current final report for the revised classifier; this PCA is unchanged.
 
 The [Session 3 notebook](../session3_ward_rf_shap_revision.ipynb) also compares Ward on the standardized original variables and checks whether the tract-average Other Theft share remains higher when commercial-oriented tracts are selected using land use alone.
 
@@ -208,3 +210,4 @@ We also used ChatGPT to refine the research question, intended audience, and rep
 - US Census Bureau. [2025 TIGER/Line census tract files](https://www2.census.gov/geo/tiger/TIGER2025/TRACT/), DC file `tl_2025_11_tract.zip`.
 - CDS 303 course materials. `CDS303_Demo_06.ipynb`, supplied instructor notebook; basis for the PCA implementation.
 - Instructor-provided *Final Project 2: Data Integration, Research Question Refinement & PCA* assignment text
+

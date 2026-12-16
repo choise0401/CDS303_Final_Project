@@ -1,0 +1,10 @@
+Cluster,Name,Test support,Precision,Recall,F1,Scope
+1,Residential / mixed theft,27,0.7941176470588235,1.0,0.8852459016393442,Held-out common-class metric
+2,Residential with higher commercial share / other theft,13,0.8571428571428571,0.9230769230769231,0.8888888888888888,Held-out common-class metric
+3,Vacant-enriched / violent composition,8,1.0,0.75,0.8571428571428571,Held-out common-class metric
+4,Institutional-enriched / other theft,5,1.0,0.6,0.75,Held-out common-class metric
+5,Vacant-enriched / vehicle theft,5,1.0,0.4,0.5714285714285714,Held-out common-class metric
+6,Rare religious case,0,,,,Not estimable: no held-out cases
+7,Other land use / theft mix,3,1.0,0.6666666666666666,0.8,Held-out common-class metric
+8,Rare mixed/vacant case,0,,,,Not estimable: no held-out cases
+9,Rare recreational cases,0,,,,Not estimable: no held-out cases

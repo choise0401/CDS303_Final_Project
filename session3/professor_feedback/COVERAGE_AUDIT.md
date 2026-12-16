@@ -64,7 +64,7 @@ The core calculations and evidence are retained. Ten derived result tables agree
 - Exact venue identities, opening hours, exposure/risk measures and historical parcel use are not present in the data. The revision does not fill these gaps with assumptions.
 - Weekend and temporal entropy remain in profiling; they are not automatically added as redundant clustering predictors.
 - A/B/C use the source's `n_init='auto'` for the 144-fit reproduction. D/E and sample-size experiments explicitly use `n_init=20`. The two settings are disclosed.
-- The source did not retrain RF after its temporal extension. The integrated revision recomputes the original six-label RF/SHAP from the retained baseline, while keeping its same-data-label limitation explicit.
+- The source did not retrain RF after its temporal extension. The current revision fits all nine Ward labels and supplies nine SHAP output summaries. Holdout/CV metrics concern six assessable classes; the four rare cases stay in training and receive clearly marked local explanations. The earlier six-class model remains in the historical baseline.
 - Institutional subtypes, D/E, count controls, paired stability, weight/K checks and definition sensitivity extend the source rather than replace its H1–H3 evidence.
 
 The audit does not claim that every possible analysis has been done. It establishes that the teammate's substantive calculations and cautions were retained and makes the remaining data limits and choices reviewable.

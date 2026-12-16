@@ -1,0 +1,10 @@
+Cluster,Name,Tracts,Percent of tracts,Top land categories,Top offense categories
+1,Residential / mixed theft,91,44.1747572815534,residential: 70.3%; vacant: 10.1%; institutional: 7.5%,theft_other: 37.9%; theft_f_auto: 27.5%; motor_vehicle_theft: 20.1%
+2,Residential with higher commercial share / other theft,44,21.35922330097087,residential: 36.5%; commercial: 25.9%; vacant: 16.8%,theft_other: 63.4%; theft_f_auto: 18.9%; motor_vehicle_theft: 9.5%
+3,Vacant-enriched / violent composition,27,13.106796116504855,residential: 39.3%; vacant: 30.8%; other: 13.9%,theft_other: 31.4%; motor_vehicle_theft: 24.9%; theft_f_auto: 13.4%
+4,Institutional-enriched / other theft,15,7.281553398058252,institutional: 42.9%; residential: 32.0%; vacant: 7.3%,theft_other: 56.6%; theft_f_auto: 22.6%; motor_vehicle_theft: 10.2%
+5,Vacant-enriched / vehicle theft,15,7.281553398058252,residential: 36.5%; vacant: 30.4%; industrial: 8.1%,theft_other: 34.7%; motor_vehicle_theft: 27.4%; theft_f_auto: 26.0%
+6,Rare religious case,1,0.48543689320388345,religious: 65.2%; residential: 31.5%; institutional: 2.7%,motor_vehicle_theft: 34.2%; theft_other: 31.6%; theft_f_auto: 22.4%
+7,Other land use / theft mix,10,4.854368932038835,other: 55.1%; residential: 20.3%; vacant: 9.0%,theft_other: 45.7%; theft_f_auto: 31.2%; motor_vehicle_theft: 11.8%
+8,Rare mixed/vacant case,1,0.48543689320388345,vacant: 37.4%; residential: 31.4%; mixed: 31.2%,theft_other: 50.0%; theft_f_auto: 35.7%; assault_w_dangerous_weapon: 7.1%
+9,Rare recreational cases,2,0.9708737864077669,recreational: 37.5%; vacant: 20.6%; residential: 14.8%,theft_other: 41.7%; theft_f_auto: 31.1%; motor_vehicle_theft: 20.4%
