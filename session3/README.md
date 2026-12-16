@@ -1,3 +1,5 @@
+> **Post-presentation revision:** Read the [integrated feedback report](professor_feedback/README.md) and [executed revised notebook](professor_feedback/session3_revised.ipynb) for hypotheses, institutional definitions, reporting-time checks, shared-space model comparisons and sample-size/stability experiments. This page and its original notebook remain the presentation baseline.
+
 # CDS 303 Final Project 3
 
 **Team:** Seungeun Choi and Junhwa Hong
@@ -170,3 +172,4 @@ Reviewed against the supplied *Final Project 3: Clustering, Classification & Exp
 | Repository overview, three reports, notebooks, sources, and data access | Indexed in the [root README](../README.md). The Project 1 exploration notebook supports its report. A notebook for its separate preliminary service and clustering checks has not been located. |
 | Shared repository contributions and generative AI disclosure | Both team members appear in the repository history. Individual Project 3 contribution statements remain pending team confirmation. AI use is disclosed above. |
 | Same-team GitHub repository, submitted URL, and instructor access | The same repository remote is configured. Publication of the final changes, URL submission, and instructor access remain unverified. |
+

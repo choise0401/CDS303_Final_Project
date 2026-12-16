@@ -1,3 +1,5 @@
+> **Integrated Session 3 revision:** [Professor-feedback analysis](session3/professor_feedback/README.md) · [Executed notebook](session3/professor_feedback/session3_revised.ipynb). Combines the temporal extension with institutional subtypes, feature selection, sample-size/stability experiments and recomputed RF/SHAP. The original stages below remain the presentation baseline.
+
 # CDS 303 Final Projects
 
 The project progressed from research design and data exploration to tract-level data integration and PCA, then to clustering, classification, and SHAP. Project 3 compares crime composition and land use across 206 Washington, D.C. census tracts for MPD Crime Analysts.
@@ -228,3 +230,4 @@ We also used ChatGPT to refine the research question, intended audience, and rep
 - US Census Bureau. [2025 TIGER/Line census tract files](https://www2.census.gov/geo/tiger/TIGER2025/TRACT/), DC file `tl_2025_11_tract.zip`.
 - CDS 303 course materials. `CDS303_Demo_06.ipynb`, supplied instructor notebook; basis for the PCA implementation.
 - Instructor-provided *Final Project 2: Data Integration, Research Question Refinement & PCA* assignment text
+
