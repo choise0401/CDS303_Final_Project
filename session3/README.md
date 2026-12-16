@@ -8,6 +8,10 @@
 
 How do crime composition and land use vary across Washington, D.C. census tracts, particularly in commercial-oriented areas, and what neighborhood profiles can be identified? The analysis covers 206 tracts and uses 2025 reported crime data and mapped land use. Each profile reports averages of tract-level shares, with equal weight per tract. Crime percentages describe the composition of reported incidents. Land percentages refer to mapped land area.
 
+**Post-presentation extended analysis**
+
+The [extended report](extension/README.md) and [executed notebook](extension/temporal_analysis.ipynb) supplement the original Ward K = 9 baseline. Across 206 tracts, commercial land share tracked other-theft share (Spearman ρ = 0.524), while land-use and crime diversity showed little association. Commercial and institutional tracts had similar average other-theft reporting shifts. Cluster 3 retained a higher midnight share after excluding homicide. The extension compares three feature sets and keeps the original classification and SHAP results.
+
 ## Key Methods
 
 Project 2 aggregated reported offense counts and land-use areas by census tract and joined the resulting shares on GEOID. We standardized the eight crime shares and nine land-use shares used in Project 2. PCA scores come from an explicit `pca.transform()`. The first ten PCs retained 82.22% of standardized variance. We compared K-means and Ward clustering on original standardized shares and on the retained scores for K = 2–13. The team retained Ward linkage with Euclidean distance at K = 9 based on its silhouette of 0.1785 and the interpretability of the original-variable profiles. Individual tract characteristics, data quality, and centroid distances informed the decision to retain the three smallest groups as descriptive cases.

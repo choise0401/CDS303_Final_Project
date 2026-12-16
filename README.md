@@ -8,6 +8,10 @@ The project progressed from research design and data exploration to tract-level 
 | 2. Data integration and PCA | [Project 2 report](#cds-303-final-project-2-dc-crime-and-land-use) | [Integration and PCA notebook](session2/CDS303_Project2.ipynb) | [Raw inputs and local paths](#data-sources-and-reference-periods), [processed data and diagnostics](session2/) |
 | 3. Clustering, classification, and SHAP | [Project 3 report](session3/README.md) | [Executed Project 3 notebook](session3/session3.ipynb) | [Integrated tract data](session2/tract_combined_unscaled.csv), [source references](session3/README.md#sources) |
 
+**Post-presentation extended analysis**
+
+The [extended report](session3/extension/README.md) and [executed notebook](session3/extension/temporal_analysis.ipynb) supplement the original Ward K = 9 baseline. Across 206 tracts, commercial land share tracked other-theft share (Spearman ρ = 0.524), while land-use and crime diversity showed little association. Commercial and institutional tracts had similar average other-theft reporting shifts. Cluster 3 retained a higher midnight share after excluding homicide. The extension compares three feature sets and keeps the original classification and SHAP results.
+
 The Project 1 notebook uses a downloaded `Crime_Incidents_in_2025.csv` alongside the notebook. It covers crime-data exploration. The report also describes preliminary service queries and trial PCA and clustering, for which a separate notebook has not been located.
 
 # CDS 303 Final Project 2: DC Crime and Land Use
