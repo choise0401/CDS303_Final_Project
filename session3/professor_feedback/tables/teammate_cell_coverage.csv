@@ -1,0 +1,23 @@
+source_cell,cell_type,source_sha256,source_first_line,status
+0,markdown,0923d06558b6c7af605e0c7e51373b92c4f50a2d2f7ff9d92b547a8e9669f74d,# CDS303 Final Project 3 — Extended Analysis,Retained or refactored; see COVERAGE_AUDIT.md
+1,code,a4a065a3280fe288d4ac0cc51ca330d4b737c109dcd4c8ec2c8d48129d1cbe2f,from pathlib import Path,Retained or refactored; see COVERAGE_AUDIT.md
+2,code,a43094ebf86398c11e61be3635fe85dd478ecb1ade1412174e162d040b9ca3de,"downloads = Path(os.environ.get(""CRIME_DIR"", Path.home() / ""Downloads""))",Retained or refactored; see COVERAGE_AUDIT.md
+3,code,3e694839a8fc0f32d8c444ed848bf2a323a591335a349a795ebc233d9a5fe835,"cube = pd.read_csv(tables / ""shift_counts.csv"", dtype={""GEOID"": str})",Retained or refactored; see COVERAGE_AUDIT.md
+4,markdown,84c3514d41b0cce6916e6dd91605de526d50c7232df39e4923b23e2bb0a591c5,"The 24,151 rows match the audit by case and tract. Six lack tract codes. SHIFT agrees with local report minutes in every row (DAY 07:01–15:00, EVENING 15:01–23:00, MIDNIGHT otherwise), but disagrees with 9,468 start-time bins. These are empirical boundaries. We use the supplied labels.",Retained or refactored; see COVERAGE_AUDIT.md
+5,code,35e6b9ea7c93f8220fb9d1cf9e3596c403c86bb45c0a1badb8eabe6cc158977b,crime_features = [,Retained or refactored; see COVERAGE_AUDIT.md
+6,markdown,457ebca318184c2d81686d1bb97d651d13eb1a1c9215fb6c538f7cc673b35470,### 2.1 H1 and H2 — Tract associations,Retained or refactored; see COVERAGE_AUDIT.md
+7,code,ccae021014d372f99a2e60abc82863fd530ae96a64dd19120507d3854493d55e,"pairs = [(""H1"", data[commercial], data[other]),",Retained or refactored; see COVERAGE_AUDIT.md
+8,markdown,5af246409446cfb1c99ff97cb437721f562e8c25f48cc34e0376cb90585fcd77,"## 3. Standardization, PCA and clustering",Retained or refactored; see COVERAGE_AUDIT.md
+9,code,87b173f2d158595fbd341a95331b7bbdad5e74223b817a16c00c246854b1e850,"models = {""A"": features, ""B"": features + shifts,",Retained or refactored; see COVERAGE_AUDIT.md
+10,markdown,3bd87503f518449014a616456558d372d5bdea2d010771cb078a7968bd93ac24,## 4. Original-variable profiles and rare groups,Retained or refactored; see COVERAGE_AUDIT.md
+11,code,25e68b5b3c5524f940689f25a1b9ec399337d9f4cad69f2699b193bf8e9329ff,profiles = {},Retained or refactored; see COVERAGE_AUDIT.md
+12,markdown,db6ee33af3e849868d5af33114e98f3c9c69a2122dff3d355aa10d16e6ba103d,### 4.1 Additional Analysis (+α) — H3 and violent reports,Retained or refactored; see COVERAGE_AUDIT.md
+13,code,9656c14d5b9e7f812ad42fc24b06a5dfcc4abc3ab7f452afc9a46249a58dc115,"without_homicide = cube[cube.OFFENSE != ""HOMICIDE""]",Retained or refactored; see COVERAGE_AUDIT.md
+14,markdown,a489e4b1d4f317309b68a868235daa536d649bf411c850a03d8bcf1dd7d4e975,## 5. Additional Analysis (+α) — Visual comparisons,Retained or refactored; see COVERAGE_AUDIT.md
+15,code,cc6c51a6b7dc62286eab64507d9690cfe33e8b69320c7e67084e032d49dd295e,"plt.rcParams.update({""axes.spines.top"": False, ""axes.spines.right"": False,",Retained or refactored; see COVERAGE_AUDIT.md
+16,code,06291049171643887fb5cff31d2d8673f52dd459aadf2fe5e8389d6a2b88f427,"groups = [f""C{i}\n({n})"" for i,n in profiles[""A""].Tracts.items()]",Retained or refactored; see COVERAGE_AUDIT.md
+17,code,9e0f5dbc716129156582ca1c58f672dbae53b164ecf51359e4decd27c73fb451,"def composition(ax, frame, title):",Retained or refactored; see COVERAGE_AUDIT.md
+18,code,993a242ba9f7b36eff8fac7e224f19bbe84d080678ca2242712bae6edd847a10,"h3 = timing.query(""Type == 'Other theft' and Cluster in [2,4] and Minimum == 1"").copy()",Retained or refactored; see COVERAGE_AUDIT.md
+19,code,98cb8453b40c0d99a6b1e809717f855190e7a744f09eada51811af66791c73f2,"fig, axes = plt.subplots(1, 3, figsize=(12,4.3))",Retained or refactored; see COVERAGE_AUDIT.md
+20,code,66f9d86bebcbf802522b7006167a8a7e58086da55ad547738f19d9f928688482,"cols = [other, commercial, institutional, ""Violent"",""Crime diversity"",""Land diversity"",""Temporal diversity""] + shifts + [""Weekend""]",Retained or refactored; see COVERAGE_AUDIT.md
+21,markdown,3f39feef9017283d77264236a03203b993f4bd0bee83d18c7bef81be605f1448,## 6. Findings for MPD analysts,Retained or refactored; see COVERAGE_AUDIT.md

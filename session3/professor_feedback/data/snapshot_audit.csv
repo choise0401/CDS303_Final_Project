@@ -1,0 +1,5 @@
+file,sha256,rows,invalid_report,outside_year,homicides_at_0000,missing_start,missing_end,reversed_interval,missing_shift,missing_offense,missing_ccn,repeated_ccn_rows,duplicate_rows,duplicate_objectid,missing_tract,unmatched_code,matched,case_tract_abs_diff,changed_tracts,absolute_cell_diff,report_disagreements,start_disagreements
+Crime_Incidents_in_2025.csv,0532b816260207e849ba23a52630ce83bc22dc99852e93cf0f31e9bc2a8b7f89,24151,0,0,127,0,1695,1,0,0,0,6,0,0,6,0,24145,0.0,0,0,0,9468
+Crime_Incidents_in_2025 (1).csv,8cb8c26295ac8eeda0609ab721eac1223141df69cf7eb0166df3eb8437a2f811,24154,0,0,127,0,1695,1,0,0,0,6,0,0,6,0,24148,3.0,5,7,0,9471
+Crime_Incidents_-_2025.csv,662a920c6df35cb21df7314639b04788ec9a8c6b03e412377fe1000400fa6273,24156,0,0,127,0,1695,1,0,0,0,6,0,0,6,0,24150,5.0,7,9,0,9471
+

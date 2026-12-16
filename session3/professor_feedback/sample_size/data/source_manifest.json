@@ -1,0 +1,20 @@
+[
+  {
+    "year": 2023,
+    "file_name": "Crime_Incidents_in_2023.csv",
+    "bytes": 9427988,
+    "sha256": "51ff8522b01d67cd143fbf7313840cddfe06255a2cc5f9823d147f28ab2257e5"
+  },
+  {
+    "year": 2024,
+    "file_name": "Crime_Incidents_in_2024.csv",
+    "bytes": 8414898,
+    "sha256": "f7c2704fe54bb4359be95748538f1d017eeb907b57069e3d1c1ba04c6e91fe72"
+  },
+  {
+    "year": 2025,
+    "file_name": "Crime_Incidents_in_2025.csv",
+    "bytes": 6935041,
+    "sha256": "93f4659820d18c941e3b08734660725ca49e245c980ea00d21b52d6dc61a83a7"
+  }
+]

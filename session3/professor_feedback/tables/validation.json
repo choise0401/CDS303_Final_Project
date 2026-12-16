@@ -1,0 +1,18 @@
+{
+  "notebook_schema": "valid nbformat4",
+  "executed_code_cells": 37,
+  "error_outputs": 0,
+  "stderr_outputs": 0,
+  "embedded_png_outputs": 20,
+  "sample_size_fits": 894,
+  "additional_weight_K_fits": 279,
+  "temporal_model_comparisons": 144,
+  "teammate_source_cells_reviewed": 22,
+  "teammate_derived_tables_reconciled": 10,
+  "teammate_archived_inputs_reconciled": 2,
+  "case_tract_multiplicity_difference": 0,
+  "raw_source_hash": "93f4659820d18c941e3b08734660725ca49e245c980ea00d21b52d6dc61a83a7",
+  "raw_snapshot_scope": "Local baseline rerun; historical three-file audit preserved without falsely claiming to rerun unavailable exports",
+  "geometry_scope": "Archived C4 area allocation revalidated, polygon intersections not rerun",
+  "execution_method": "Sequential IPython, full default experiment rerun with optional raw audit enabled"
+}
