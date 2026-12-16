@@ -1,0 +1,14 @@
+{
+  "preferred_followup": "pooled2024_2025__engineered_kmeans5",
+  "spatial_observations": 206,
+  "record_count": 53435,
+  "silhouette_native": 0.3076012332021118,
+  "stability_ARI_mean": 0.9073414414755026,
+  "judgment": "Exploratory preference among these fixed recipes: slightly higher native silhouette and stability, narrower recent period than three-year pooling. No claim of significant superiority.",
+  "limits": [
+    "Silhouette remains about .31.",
+    "Pooling changes time coverage and leaves geographic N at206.",
+    "The fixed later land-use snapshot is not a reconstruction of historical land use.",
+    "The sample-size curve cannot verify effects beyond206 geographic units."
+  ]
+}

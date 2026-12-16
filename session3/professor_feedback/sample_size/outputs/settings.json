@@ -1,0 +1,60 @@
+{
+  "sample_sizes": [
+    80,
+    120,
+    160,
+    206
+  ],
+  "subset_repeats": 50,
+  "subset_seed_base": 81000,
+  "snapshot_sha256": "a5bcb97a0a5f094349f8c2bf2360769fcc438e14d46b13aa5293e53f6a43939e",
+  "N206_repetitions": 1,
+  "recipes": {
+    "original_ward9": {
+      "legacy": true,
+      "feature_set": "original17",
+      "scaler": "standard",
+      "crime_weight": 0.47058823529411764,
+      "pca": "legacy10",
+      "algorithm": "ward",
+      "k": 9
+    },
+    "original_kmeans3": {
+      "legacy": true,
+      "feature_set": "original17",
+      "scaler": "standard",
+      "crime_weight": 0.47058823529411764,
+      "pca": "legacy10",
+      "algorithm": "kmeans",
+      "k": 3
+    },
+    "engineered_kmeans5": {
+      "legacy": false,
+      "feature_set": "engineered10",
+      "scaler": "standard",
+      "crime_weight": 0.25,
+      "pca": "variance80",
+      "algorithm": "kmeans",
+      "k": 5
+    }
+  },
+  "land_use": "Same submitted later land-use snapshot for every crime year; not historical land-use reconstruction.",
+  "pooling": "Sum incident counts before shares; equal-year share averaging also reported.",
+  "reference_scaling": "Both fixed reference scalers fit once on 2025 data; input coordinates can change with measured crime composition.",
+  "incident_count_control": "Multivariate hypergeometric sample, without replacement, from each tract's pooled 2023-25 counts, matching its 2025 count. 50 repeats.",
+  "stability_repeats": 30,
+  "stability_seed_base": 31000,
+  "stability_cohorts": [
+    "year2025",
+    "pooled2024_2025",
+    "pooled2023_2025"
+  ],
+  "limitations": [
+    "N curve cannot establish effects above 206 tracts.",
+    "More years are not more independent geographic samples.",
+    "Pooling can change composition because of real time trends.",
+    "Land use is held fixed at a later date."
+  ],
+  "fits_total": 894,
+  "elapsed_seconds": 25.257149132999984
+}

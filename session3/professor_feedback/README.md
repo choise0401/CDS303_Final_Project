@@ -227,3 +227,29 @@ The [coverage audit](COVERAGE_AUDIT.md) maps all **22 source cells** and reconci
 - Earlier experiments: institutional source/geometry review, engineered feature/block design and sample-size/pooling stability experiments. Their inputs and scripts are included with provenance.
 
 **Generative AI disclosure.** OpenAI Codex assisted with source comparison, adapting and generating code, execution, checks, visualizations, interpretation and drafting. This disclosure describes assistance with the revision; it does not claim that model validation or the team review can establish causal or independent validity.
+
+## Additional diagnostic figures
+
+The source extension's remaining four figures are retained here as well as in the notebook. The main text above shows the focal findings; these views provide the complete profile, timing and model context.
+
+![Crime and land-use diversity across all nine baseline groups](figures/diversity.png)
+
+![Tract-average reporting shifts and pooled reporting shifts by offense](figures/shifts.png)
+
+![A/B/C cumulative PCA variance and own-space silhouette curves](figures/models.png)
+
+![Baseline profile means and their standardized deviations](figures/profiles.png)
+
+The other diagnostics and all six class-specific SHAP figures are available at full resolution:
+
+| Figure | Link |
+|---|---|
+| More years and the same 206 tracts | [Pooled-year comparison](sample_size/outputs/02_pooled_years.png) |
+| Holding the pooled offense composition fixed while changing record counts | [Incident-count control](sample_size/outputs/03_incident_count_control.png) |
+| Held-out reproduction of six baseline labels | [RF confusion matrix](figures/rf_confusion.png) |
+| C1 probability contributions | [SHAP C1](figures/shap_class_1.png) |
+| C2 probability contributions | [SHAP C2](figures/shap_class_2.png) |
+| C3 probability contributions | [SHAP C3](figures/shap_class_3.png) |
+| C4 probability contributions | [SHAP C4](figures/shap_class_4.png) |
+| C5 probability contributions | [SHAP C5](figures/shap_class_5.png) |
+| C7 probability contributions | [SHAP C7](figures/shap_class_7.png) |

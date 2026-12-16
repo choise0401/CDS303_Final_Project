@@ -1,0 +1,20 @@
+{
+  "teammate_branch": "analysis/temporal-extension",
+  "teammate_commit": "d55acdb32b642d285f214fe667805cefade07a99",
+  "inputs": {
+    "institutional_subtypes_cluster4.csv": "a60cf5cc1b74869f9948e35dc4b8fd2e7b08d23632aa3348a8f8f5bae5e79d78",
+    "tract_crime_counts.csv": "0162df9903769dc5e9836604c79d1d597a35319eb55d16f9cd6c34e0f219da0a",
+    "institutional_source_extract.csv": "fc62393855a98b0db615efec44517f02619a8eb1c3e91507f2632ed4aada150b",
+    "shift_counts.csv": "1cdfa043c33bed46694a5b72853f51628484d990e0f29d15013ade38cc11eb14",
+    "institutional_spatial_checks.csv": "5dceadb4989d37a7d462b13f7a4284fff0450ecbe22fb9c1e980e796795f4943",
+    "snapshot_audit.csv": "5ce271f91d479fe8d012623d689fecc6deca85d35d8277d9efa6568d9b60e1c0",
+    "tract_snapshot.csv": "2c781a94e7c1d9749dc2d778e75c4a65ee53e94bef5d97ff8d11ff33c7abf524"
+  },
+  "institutional_geometry": "Archived EPSG:5070 intersection results; matching C4 areas validated in the notebook. Original source ZIPs required for polygon recomputation.",
+  "snapshot_policy": "Keep all source report rows; case-number multiplicities are not automatically duplicates. Missing tract codes are excluded.",
+  "teammate_raw2025_sha256_in_archived_audit": "0532b816260207e849ba23a52630ce83bc22dc99852e93cf0f31e9bc2a8b7f89",
+  "local_raw2025_sha256": "93f4659820d18c941e3b08734660725ca49e245c980ea00d21b52d6dc61a83a7",
+  "cross_extract_check": "Different raw bytes. Local raw2025 exactly reproduces all teammate GEOID/offense/SHIFT record counts and weekend counts; do not claim byte identity.",
+  "attached_baseline_git_blob_sha": "7332f506804f0151cb433476abf759f22ff9da01",
+  "attached_baseline_matches_pinned_repository_blob": true
+}

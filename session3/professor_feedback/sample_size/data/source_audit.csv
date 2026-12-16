@@ -1,0 +1,4 @@
+year,raw_records,report_year_records,mapped_records,missing_tract_records,unmatched_nonmissing_codes,tracts_with_records,months,report_start,report_end,min_records_per_tract,median_records_per_tract,tracts_under20,repeated_ccn_rows
+2023,34236,34236,34220,16,0,206,12,2023-01-01 00:01:33-05:00,2023-12-31 23:38:50-05:00,2,134.5,4,34
+2024,29303,29303,29290,13,0,206,12,2024-01-01 00:00:00-05:00,2024-12-31 23:57:03-05:00,4,119.0,4,12
+2025,24151,24151,24145,6,0,206,12,2025-01-01 02:18:24-05:00,2025-12-31 23:12:28-05:00,3,96.0,7,6

@@ -1,0 +1,13 @@
+Table,Rows,Columns,Status,Ordering,Numeric tolerance,Reference commit
+associations,6,5,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+correlations,26,27,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+offense_shifts,9,5,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+pca,45,5,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+scores,144,7,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+shift_counts,3006,5,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+sizes,1080,7,MATCH,Sorted by model/space/method/K/group; value_counts ties can reorder rows,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+snapshot_audit,3,23,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+timing,180,9,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+tract_features,206,10,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+ward_labels,206,4,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
+ward_profiles,27,29,MATCH,Original order,1e-10,d55acdb32b642d285f214fe667805cefade07a99
